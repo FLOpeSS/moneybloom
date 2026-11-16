@@ -1,0 +1,24 @@
+{
+  "data": {
+    "rows": [
+      {
+        "title": "Article One",
+        "created": "Nov 15, 2026",
+        "publisher": "The Motley Fool",
+        "related_symbols": ["aapl|stocks", "msft|stocks", "btc|crypto"],
+        "url": "/articles/one",
+        "id": 28846991,
+        "description": "desc one"
+      },
+      {
+        "title": "Article Two",
+        "created": "Nov 14, 2026",
+        "publisher": "Reuters",
+        "related_symbols": ["qqq|etf"],
+        "url": "https://www.example.com/absolute",
+        "id": 28846041
+      }
+    ]
+  },
+  "status": { "rCode": 200 }
+}

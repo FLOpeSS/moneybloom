@@ -1,0 +1,10 @@
+node_modules/
+frontend/dist/
+bin/
+.env
+backend/.env
+backend/internal/web/dist/*
+!backend/internal/web/dist/.gitkeep
+*.log
+__pycache__/
+*.tsbuildinfo

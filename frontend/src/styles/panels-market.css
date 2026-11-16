@@ -1,0 +1,47 @@
+/* MOV, CRY, FX, ECO, YC, EVT panel styles. Tokens only. */
+
+/* shared symbol/name cells in market lists */
+.mov-sym, .cry-sym, .evt-sym { font-weight: 600; }
+.mov-name, .cry-name { color: var(--text-3); margin-left: var(--sp-4); font-size: var(--fs-sm); }
+.fx-base { font-weight: 600; }
+.fx-sep { color: var(--text-3); margin: 0 1px; }
+
+/* FX cross-rate matrix */
+.fx-matrix { padding: var(--sp-5); border-top: 1px solid var(--rule); }
+.fx-matrix-title { font-size: var(--fs-sm); margin-bottom: var(--sp-3); }
+.fx-matrix-row { font-weight: 600; }
+.fx-matrix .dt { width: auto; min-width: 100%; }
+
+/* ECO */
+.eco-select {
+  background: var(--panel-raised); border: 1px solid var(--rule-strong); color: var(--text);
+  border-radius: var(--radius-sm); font: inherit; font-size: var(--fs-sm); padding: 3px 6px;
+  max-width: 220px; min-width: 0;
+}
+.eco-select:focus { outline: none; border-color: var(--cmd); box-shadow: 0 0 0 3px var(--cmd-dim); }
+.eco-head {
+  flex: none; display: flex; align-items: baseline; gap: var(--sp-4); flex-wrap: wrap;
+  padding: var(--sp-4) var(--sp-5) var(--sp-2); border-bottom: 1px solid var(--rule);
+}
+.eco-value { font-size: var(--fs-2xl); font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.eco-units { font-size: var(--fs-sm); }
+.eco-date { font-size: var(--fs-sm); }
+.eco-change { display: inline-flex; gap: var(--sp-2); }
+
+/* YC */
+.yc-head {
+  flex: none; display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--rule); font-size: var(--fs-sm); flex-wrap: wrap;
+}
+.yc-plot { min-height: 150px; overflow: hidden; }
+.yc-grid { stroke: var(--chart-grid); stroke-width: 1; }
+.yc-gridlabel, .yc-xlabel { fill: var(--text-3); font-size: var(--fs-xs); font-family: var(--font-ui); }
+.yc-line { stroke: var(--chart-line); stroke-width: 2; fill: none; }
+.yc-dot { fill: var(--chart-line); }
+.yc-table-wrap { flex: 0 0 auto; max-height: 45%; border-top: 1px solid var(--rule); }
+.yc-tenor { font-family: var(--font-cmd); color: var(--text-2); }
+
+/* EVT */
+.evt-nav { display: inline-flex; align-items: center; gap: var(--sp-3); }
+.evt-nav .btn { padding: 2px 8px; }
+.evt-date { font-weight: 500; min-width: 96px; text-align: center; }

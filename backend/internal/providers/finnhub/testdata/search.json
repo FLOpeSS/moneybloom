@@ -1,0 +1,17 @@
+{
+  "count": 2,
+  "result": [
+    {
+      "description": "APPLE INC",
+      "displaySymbol": "AAPL",
+      "symbol": "AAPL",
+      "type": "Common Stock"
+    },
+    {
+      "description": "SPDR S&P 500 ETF TRUST",
+      "displaySymbol": "SPY",
+      "symbol": "SPY",
+      "type": "ETP"
+    }
+  ]
+}

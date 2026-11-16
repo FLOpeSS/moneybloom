@@ -1,0 +1,26 @@
+{
+  "earningsCalendar": [
+    {
+      "date": "2026-02-25",
+      "epsActual": null,
+      "epsEstimate": 2.3,
+      "hour": "bmo",
+      "quarter": 1,
+      "revenueActual": null,
+      "revenueEstimate": 13000000000,
+      "symbol": "NVDA",
+      "year": 2026
+    },
+    {
+      "date": "2026-02-25",
+      "epsActual": null,
+      "epsEstimate": null,
+      "hour": "amc",
+      "quarter": 1,
+      "revenueActual": null,
+      "revenueEstimate": null,
+      "symbol": "CRM",
+      "year": 2026
+    }
+  ]
+}

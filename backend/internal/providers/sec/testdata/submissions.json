@@ -1,0 +1,14 @@
+{
+  "cik": "51143",
+  "name": "International Business Machines Corp",
+  "filings": {
+    "recent": {
+      "form": ["10-K", "8-K", "10-Q"],
+      "filingDate": ["2026-02-25", "2026-01-15", "2025-10-30"],
+      "reportDate": ["2025-12-31", "", "2025-09-30"],
+      "accessionNumber": ["0000051143-26-000012", "0000051143-26-000008", "0000051143-25-000044"],
+      "primaryDocument": ["ibm-20251231.htm", "ibm-8k.htm", "ibm-10q.htm"],
+      "primaryDocDescription": ["10-K", "8-K", "10-Q"]
+    }
+  }
+}

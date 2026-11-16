@@ -1,0 +1,30 @@
+[
+  {
+    "id": "bitcoin",
+    "symbol": "btc",
+    "name": "Bitcoin",
+    "current_price": 64332,
+    "market_cap": 1293900759506,
+    "market_cap_rank": 1,
+    "total_volume": 29626768292,
+    "price_change_24h": -1148.54,
+    "price_change_percentage_24h": -1.75402,
+    "high_24h": 65434,
+    "low_24h": 63879,
+    "last_updated": "2026-11-16T13:50:53.000Z"
+  },
+  {
+    "id": "ethereum",
+    "symbol": "eth",
+    "name": "Ethereum",
+    "current_price": 1805.01,
+    "market_cap": 220616976490,
+    "market_cap_rank": 2,
+    "total_volume": 10392767501,
+    "price_change_24h": -28.48,
+    "price_change_percentage_24h": -1.5537,
+    "high_24h": 1838.35,
+    "low_24h": 1786.78,
+    "last_updated": "2026-11-16T13:50:53.000Z"
+  }
+]

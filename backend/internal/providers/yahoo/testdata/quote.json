@@ -1,0 +1,40 @@
+{
+  "quoteResponse": {
+    "result": [
+      {
+        "language": "en-US",
+        "region": "US",
+        "quoteType": "EQUITY",
+        "typeDisp": "Equity",
+        "quoteSourceName": "Nasdaq Real Time Price",
+        "currency": "USD",
+        "exchange": "NMS",
+        "marketState": "REGULAR",
+        "regularMarketTime": 1666292707,
+        "regularMarketPrice": 148.11,
+        "regularMarketChange": -0.51,
+        "regularMarketChangePercent": -0.343,
+        "regularMarketPreviousClose": 148.61,
+        "regularMarketOpen": 148.1,
+        "regularMarketDayHigh": 148.8,
+        "regularMarketDayLow": 147.5,
+        "regularMarketVolume": 55000000,
+        "shortName": "Apple Inc.",
+        "longName": "Apple Inc.",
+        "symbol": "AAPL"
+      },
+      {
+        "quoteType": "CRYPTOCURRENCY",
+        "currency": "USD",
+        "marketState": "REGULAR",
+        "regularMarketTime": 1666292707,
+        "regularMarketPrice": 16500.5,
+        "regularMarketChange": 120.3,
+        "regularMarketChangePercent": 0.73,
+        "shortName": "Bitcoin USD",
+        "symbol": "BTC-USD"
+      }
+    ],
+    "error": null
+  }
+}

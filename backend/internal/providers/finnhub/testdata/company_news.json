@@ -1,0 +1,24 @@
+[
+  {
+    "category": "company",
+    "datetime": 1704934800,
+    "headline": "Apple announces record results",
+    "id": 13345678,
+    "image": "https://example.com/img.png",
+    "related": "AAPL",
+    "source": "Reuters",
+    "summary": "Apple beat expectations this quarter.",
+    "url": "https://example.com/apple-results"
+  },
+  {
+    "category": "company",
+    "datetime": 1704850000,
+    "headline": "Apple supply chain update",
+    "id": 13345600,
+    "image": "",
+    "related": "AAPL,QQQ",
+    "source": "Bloomberg",
+    "summary": "Suppliers ramp production.",
+    "url": "https://example.com/apple-supply"
+  }
+]

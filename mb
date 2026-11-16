@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# MoneyBloom task runner:  ./mb build | run | dev | test
+set -euo pipefail
+cd "$(dirname "$0")"
+export PATH="$HOME/.local/opt/go/bin:$HOME/.local/opt/node/bin:$PATH"
+
+build() {
+  (cd frontend && { [ -d node_modules ] || npm ci --silent; } && npm run build --silent)
+  rm -rf backend/internal/web/dist && cp -r frontend/dist backend/internal/web/dist
+  (cd backend && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o ../bin/moneybloom ./cmd/moneybloom)
+  echo "built bin/moneybloom ($(du -h bin/moneybloom | cut -f1))"
+}
+
+case "${1:-run}" in
+  build) build ;;
+  run)   build; cd backend && exec ../bin/moneybloom "${@:2}" ;;
+  dev)
+    (cd backend && go run ./cmd/moneybloom -debug) &
+    API=$!
+    trap 'kill $API 2>/dev/null' EXIT
+    cd frontend && npm run dev ;;
+  test)
+    (cd backend && go vet ./... && go test ./...)
+    (cd frontend && npx tsc -b) && echo "all checks passed" ;;
+  *) echo "usage: ./mb [build|run|dev|test]"; exit 2 ;;
+esac

@@ -1,0 +1,31 @@
+{
+  "data": [
+    {
+      "symbol": "AAPL",
+      "companyName": "Apple Inc. Common Stock",
+      "lastSalePrice": "$357.415",
+      "netChange": "+1.145",
+      "percentageChange": "+0.32%",
+      "volume": "40,027,467",
+      "assetClass": "STOCKS",
+      "previousClosePrice": 354.88,
+      "openingPrice": 341.99,
+      "marketStatus": "Pre Market",
+      "lastTradeTimestampDateTime": "2026-11-16T09:18:25.9487877-05:00"
+    },
+    {
+      "symbol": "SPY",
+      "companyName": "State Street SPDR S&P 500 ETF Trust",
+      "lastSalePrice": "$749.98",
+      "netChange": "-4.39",
+      "percentageChange": "-0.58%",
+      "volume": "38,720,038",
+      "assetClass": "ETF",
+      "previousClosePrice": 757.12,
+      "openingPrice": 763.06,
+      "marketStatus": "Pre Market",
+      "lastTradeTimestampDateTime": "2026-11-16T09:18:25.9492632-05:00"
+    }
+  ],
+  "status": { "rCode": 200 }
+}

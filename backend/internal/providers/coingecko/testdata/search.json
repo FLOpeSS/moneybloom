@@ -1,0 +1,6 @@
+{
+  "coins": [
+    { "id": "bitcoin", "name": "Bitcoin", "symbol": "BTC", "market_cap_rank": 1 },
+    { "id": "bitcoin-cash", "name": "Bitcoin Cash", "symbol": "BCH", "market_cap_rank": 22 }
+  ]
+}

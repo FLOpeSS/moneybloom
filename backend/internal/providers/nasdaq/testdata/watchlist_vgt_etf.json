@@ -1,0 +1,18 @@
+{
+  "data": [
+    {
+      "symbol": "VGT",
+      "companyName": "Vanguard Information Technology ETF",
+      "lastSalePrice": "$650.00",
+      "netChange": "+2.50",
+      "percentageChange": "+0.39%",
+      "volume": "100,000",
+      "assetClass": "ETF",
+      "previousClosePrice": 647.5,
+      "openingPrice": 648.0,
+      "marketStatus": "Market Open",
+      "lastTradeTimestampDateTime": "2026-11-16T15:59:59-05:00"
+    }
+  ],
+  "status": { "rCode": 200 }
+}

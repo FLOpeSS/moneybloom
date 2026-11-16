@@ -1,0 +1,35 @@
+{
+  "explains": [],
+  "count": 3,
+  "quotes": [
+    {
+      "exchange": "NMS",
+      "shortname": "Apple Inc.",
+      "quoteType": "EQUITY",
+      "symbol": "AAPL",
+      "index": "quotes",
+      "score": 42000,
+      "typeDisp": "Equity",
+      "longname": "Apple Inc.",
+      "isYahooFinance": true
+    },
+    {
+      "exchange": "NMS",
+      "shortname": "SPDR S&P 500",
+      "quoteType": "ETF",
+      "symbol": "SPY",
+      "index": "quotes",
+      "score": 20000,
+      "typeDisp": "ETF",
+      "longname": "SPDR S&P 500 ETF Trust",
+      "isYahooFinance": true
+    }
+  ],
+  "news": [],
+  "nav": [],
+  "lists": [],
+  "researchReports": [],
+  "screenerFieldResults": [],
+  "totalTime": 10,
+  "timeTaken": 10
+}

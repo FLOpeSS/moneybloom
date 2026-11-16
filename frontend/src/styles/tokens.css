@@ -1,0 +1,114 @@
+/* MoneyBloom design tokens.
+   World: a market terminal at night. Ground is ink-plum, not neutral black;
+   saffron is the command colour (terminal amber heritage) and marks focus,
+   selection and the command line. Up/down carry meaning only.
+   Signature move: the "bloom" — a price cell washes with its tick colour
+   and fades (see .bloom-up / .bloom-down in app.css). */
+
+:root {
+  --font-ui: 'Barlow Semi Condensed', system-ui, sans-serif;
+  --font-cmd: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* type scale (dense: 13px base, 1.2 ratio) */
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 15px;
+  --fs-xl: 18px;
+  --fs-2xl: 26px;
+  --fs-3xl: 34px;
+
+  --sp-1: 2px;
+  --sp-2: 4px;
+  --sp-3: 6px;
+  --sp-4: 8px;
+  --sp-5: 12px;
+  --sp-6: 16px;
+  --sp-7: 24px;
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+
+  --row-h: 24px;
+  --topbar-h: 48px;
+  --statusbar-h: 24px;
+  --panel-head-h: 30px;
+
+  --dur-fast: 120ms;
+  --dur-med: 200ms;
+  --dur-bloom: 900ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---- dark (default) ---- */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #15131c;          /* ink-plum ground */
+  --bg-shell: #1b1824;    /* top & status bars */
+  --panel: #1d1a27;
+  --panel-raised: #262236;
+  --hover: #2b2740;
+  --rule: #332e46;
+  --rule-strong: #463f60;
+
+  --text: #ece8f4;
+  --text-2: #b9b3cc;
+  --text-3: #8a84a3;      /* 4.6:1 on --panel */
+
+  --cmd: #f5b841;         /* saffron: focus, selection, command */
+  --cmd-dim: #f5b84133;
+  --cmd-ink: #1b1824;
+
+  --up: #3fcf8e;
+  --down: #ff5d6c;
+  --flat: #8a84a3;
+  --up-wash: #3fcf8e38;
+  --down-wash: #ff5d6c38;
+
+  --link-amber: #f5b841;
+  --link-cyan: #5cc8ff;
+  --link-violet: #b48cff;
+  --link-rose: #ff8fb8;
+
+  --chart-line: #c9b8ff;
+  --chart-area-top: #b48cff40;
+  --chart-area-bottom: #b48cff00;
+  --chart-grid: #2a263a;
+  --chart-volume: #6e6887;
+
+  --shadow-pop: 0 12px 40px #00000080, 0 0 0 1px var(--rule-strong);
+}
+
+/* Dark is the default regardless of OS preference; light is an explicit choice. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #ece9f2;
+  --bg-shell: #f7f5fa;
+  --panel: #fbfaff;
+  --panel-raised: #f2eff8;
+  --hover: #ebe6f5;
+  --rule: #dcd6e8;
+  --rule-strong: #c4bcd6;
+  --text: #1d1a27;
+  --text-2: #4a4560;
+  --text-3: #6b6584;
+  --cmd: #a86a00;
+  --cmd-dim: #e8a3172e;
+  --cmd-ink: #ffffff;
+  --up: #0f8a55;
+  --down: #d42d45;
+  --flat: #6b6584;
+  --up-wash: #0f8a5526;
+  --down-wash: #d42d4526;
+  --link-amber: #c98a00;
+  --link-cyan: #0b84c6;
+  --link-violet: #7a4fd6;
+  --link-rose: #d0457e;
+  --chart-line: #6a3fd0;
+  --chart-area-top: #7a4fd633;
+  --chart-area-bottom: #7a4fd600;
+  --chart-grid: #e6e1ef;
+  --chart-volume: #b9b3cc;
+  --shadow-pop: 0 12px 40px #1d1a2733, 0 0 0 1px var(--rule-strong);
+}

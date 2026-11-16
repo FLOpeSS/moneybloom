@@ -1,0 +1,38 @@
+{
+  "chart": {
+    "result": [
+      {
+        "meta": {
+          "currency": "USD",
+          "symbol": "AAPL",
+          "exchangeName": "NMS",
+          "instrumentType": "EQUITY",
+          "regularMarketPrice": 148.11,
+          "chartPreviousClose": 147.81,
+          "regularMarketTime": 1666292707,
+          "previousClose": 147.81
+        },
+        "timestamp": [
+          1666272600,
+          1666272900,
+          1666273200
+        ],
+        "indicators": {
+          "quote": [
+            {
+              "open": [148.06, null, 147.5],
+              "high": [148.09, null, 147.9],
+              "low": [147.5, null, 147.2],
+              "close": [147.8, null, 147.6],
+              "volume": [1000000, null, 1200000]
+            }
+          ],
+          "adjclose": [
+            { "adjclose": [147.8, null, 147.6] }
+          ]
+        }
+      }
+    ],
+    "error": null
+  }
+}

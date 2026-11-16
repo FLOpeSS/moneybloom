@@ -1,0 +1,14 @@
+{
+  "country": "US",
+  "currency": "USD",
+  "exchange": "NASDAQ NMS - GLOBAL MARKET",
+  "finnhubIndustry": "Technology",
+  "ipo": "1980-12-12",
+  "logo": "https://example.com/logo.png",
+  "marketCapitalization": 2830500.0,
+  "name": "Apple Inc",
+  "phone": "14089961010",
+  "shareOutstanding": 15204.0,
+  "ticker": "AAPL",
+  "weburl": "https://www.apple.com/"
+}

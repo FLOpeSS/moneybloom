@@ -1,0 +1,20 @@
+{
+  "realtime_start": "2026-11-16",
+  "realtime_end": "2026-11-16",
+  "observation_start": "2024-01-01",
+  "observation_end": "2026-11-16",
+  "units": "lin",
+  "output_type": 1,
+  "file_type": "json",
+  "order_by": "observation_date",
+  "sort_order": "asc",
+  "count": 4,
+  "offset": 0,
+  "limit": 100000,
+  "observations": [
+    { "date": "2024-01-02", "value": "3.95" },
+    { "date": "2024-01-03", "value": "." },
+    { "date": "2024-01-04", "value": "" },
+    { "date": "2024-01-05", "value": "4.02" }
+  ]
+}

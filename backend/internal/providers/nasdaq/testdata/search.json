@@ -1,0 +1,8 @@
+{
+  "data": [
+    { "symbol": "AAPL", "name": "Apple Inc. Common Stock", "asset": "STOCKS", "exchange": "NASDAQ-GS" },
+    { "symbol": "AAPX", "name": "T-Rex 2X Long Apple Daily Target ETF", "asset": "ETF", "exchange": "BAT" },
+    { "symbol": "BTC", "name": "Bitcoin", "asset": "CRYPTO", "exchange": "" }
+  ],
+  "status": { "rCode": 200 }
+}
