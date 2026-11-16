@@ -1,6 +1,7 @@
 import { useQuery, type UseQueryOptions } from '@tanstack/react-query'
 import type {
-  Chart, CryptoAsset, EarningsEvent, Filing, Financials, FXRates, Health, MacroSeries,
+  AirTraffic, Chart, Country, CountryAlerts, CountryEconomy, CountryProfile, CountrySanctions, CountryStatus, EventFeed, EventWindow,
+  SanctionEntry, SearchResults, TravelAdvisory, CryptoAsset, Currency, WorldEconomies, EarningsEvent, Filing, Financials, FXRates, Health, MacroSeries,
   MarketStatus, Movers, NewsItem, Profile, Quote, Range, SearchResult, YieldCurve,
 } from './types'
 
@@ -98,3 +99,53 @@ export const useMarketStatus = () =>
 
 export const useHealth = () =>
   q<Health>(['health'], '/api/health', { staleTime: 5_000, refetchInterval: 10_000 })
+
+export const useCurrencies = () =>
+  q<Currency[]>(['currencies'], '/api/fx/currencies', { staleTime: Infinity })
+
+export const useCountries = () =>
+  q<Country[]>(['countries'], '/api/economy/countries', { staleTime: 24 * 3600_000 })
+
+export const useCountryEconomy = (code: string | null) =>
+  q<CountryEconomy>(['economy', code], code ? `/api/economy/country/${enc(code)}` : null, { staleTime: 6 * 3600_000 })
+
+export const useWorldEconomies = () =>
+  q<WorldEconomies>(['world'], '/api/economy/world', { staleTime: 6 * 3600_000 })
+
+export const useCountryProfile = (code: string | null) =>
+  q<CountryProfile>(['intel-profile', code], code ? `/api/intel/${enc(code)}/profile` : null, { staleTime: 24 * 3600_000 })
+
+export const useCountryAlerts = (code: string | null) =>
+  q<CountryAlerts>(['intel-alerts', code], code ? `/api/intel/${enc(code)}/alerts` : null, { staleTime: 10 * 60_000, refetchInterval: 15 * 60_000 })
+
+export const useCountryNews = (code: string | null, limit = 30, local = false) =>
+  q<NewsItem[]>(['intel-news', code, limit, local], code ? `/api/intel/${enc(code)}/news?limit=${limit}${local ? '&local=1' : ''}` : null, { staleTime: 5 * 60_000, refetchInterval: 10 * 60_000 })
+
+export const useAdvisories = () =>
+  q<Record<string, TravelAdvisory>>(['intel-advisories'], '/api/intel/advisories', { staleTime: 6 * 3600_000 })
+
+/** Every located event (map overlay). kinds empty = all kinds. */
+export const useEvents = (since: EventWindow, kinds: string[] = [], enabled = true) =>
+  q<EventFeed>(['events', since, kinds.join(',')], enabled ? `/api/intel/events?since=${since}${kinds.length ? `&kinds=${enc(kinds.join(','))}` : ''}` : null, { staleTime: 2 * 60_000, refetchInterval: 5 * 60_000 })
+
+export const useCountryEvents = (code: string | null, since: EventWindow = '30d') =>
+  q<EventFeed>(['country-events', code, since], code ? `/api/intel/${enc(code)}/events?since=${since}` : null, { staleTime: 2 * 60_000, refetchInterval: 5 * 60_000 })
+
+export const useCountrySanctions = (code: string | null) =>
+  q<CountrySanctions>(['sanctions', code], code ? `/api/intel/${enc(code)}/sanctions` : null, { staleTime: 6 * 3600_000 })
+
+export const useSanctionsMap = (enabled = true) =>
+  q<Record<string, number>>(['sanctions-map'], enabled ? '/api/intel/sanctions/map' : null, { staleTime: 6 * 3600_000 })
+
+export const useSanctionsSearch = (query: string) =>
+  q<SanctionEntry[]>(['sanctions-search', query.toLowerCase()], query.trim().length >= 2 ? `/api/intel/sanctions/search?q=${enc(query.trim())}` : null, { staleTime: 3600_000 })
+
+/** Live aircraft over a country — only fetch when the user asks (rate-limited source). */
+export const useAirTraffic = (code: string | null, enabled: boolean) =>
+  q<AirTraffic>(['air', code], code && enabled ? `/api/intel/${enc(code)}/air` : null, { staleTime: 60_000, refetchInterval: enabled ? 90_000 : false })
+
+export const useCountryStatuses = (codes: string[]) =>
+  q<CountryStatus[]>(['status', codes.join(',')], codes.length ? `/api/intel/status?codes=${enc(codes.join(','))}` : null, { staleTime: 60_000, refetchInterval: 5 * 60_000 })
+
+export const useIntelSearch = (query: string) =>
+  q<SearchResults>(['intel-search', query.toLowerCase()], query.trim().length >= 2 ? `/api/intel/search?q=${enc(query.trim())}` : null, { staleTime: 5 * 60_000 })

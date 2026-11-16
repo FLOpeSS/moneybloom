@@ -1,0 +1,14 @@
+{
+  "@odata.context": "http://www.who.int/api/news/$metadata#diseaseoutbreaknews",
+  "value": [
+    {"Title": "Marburg virus disease - Ethiopia", "PublicationDate": "2026-11-10T00:00:00Z", "UrlName": "2026-DON001", "ItemDefaultUrl": "/2026-DON001"},
+    {"Title": "Avian Influenza A(H5N1) \u2013 Cambodia", "PublicationDate": "2026-11-08T00:00:00Z", "UrlName": "2026-DON002", "ItemDefaultUrl": "/2026-DON002"},
+    {"Title": "Yellow fever \u2014 Senegal", "PublicationDate": "2026-11-05T00:00:00Z", "UrlName": "2026-DON003", "ItemDefaultUrl": "/2026-DON003"},
+    {"Title": "Measles - Bangladesh", "PublicationDate": "2026-11-02T00:00:00Z", "UrlName": "2026-DON004", "ItemDefaultUrl": "/2026-DON004"},
+    {"Title": "Ebola disease caused by Bundibugyo virus, Democratic Republic of the Congo, Kenya and Nigeria", "PublicationDate": "2026-10-28T00:00:00Z", "UrlName": "2026-DON005", "ItemDefaultUrl": "/2026-DON005"},
+    {"Title": "Nipah virus disease - India", "PublicationDate": "2026-10-25T00:00:00Z", "UrlName": "2026-DON006", "ItemDefaultUrl": "/2026-DON006"},
+    {"Title": "Rabies - Timor-Leste", "PublicationDate": "2026-10-20T00:00:00Z", "UrlName": "2026-DON007", "ItemDefaultUrl": "/2026-DON007"},
+    {"Title": "Cholera \u2013 Multi-country with a focus on countries experiencing current surges", "PublicationDate": "2026-10-15T00:00:00Z", "UrlName": "2026-DON008", "ItemDefaultUrl": "/2026-DON008"},
+    {"Title": "Marburg virus disease - Tanzania", "PublicationDate": "2026-06-01T00:00:00Z", "UrlName": "2026-DON009", "ItemDefaultUrl": "/2026-DON009"}
+  ]
+}

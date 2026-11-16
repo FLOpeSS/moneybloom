@@ -1,0 +1,28 @@
+{
+ "head": {
+  "vars": [
+   "legLabel",
+   "partyLabel",
+   "electLabel",
+   "electDate",
+   "electPrec",
+   "electArticle"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "legLabel": {
+     "type": "literal",
+     "value": "National Congress of Brazil",
+     "xml:lang": "en"
+    },
+    "partyLabel": {
+     "type": "literal",
+     "value": "Workers' Party",
+     "xml:lang": "en"
+    }
+   }
+  ]
+ }
+}

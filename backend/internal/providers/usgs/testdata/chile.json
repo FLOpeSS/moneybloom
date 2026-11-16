@@ -1,0 +1,165 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 4.6,
+    "place": "100 km WSW of Lebu, Chile",
+    "time": 1794614115232,
+    "updated": 1794621353040,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000ty59",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us7000ty59&format=geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": null,
+    "alert": null,
+    "status": "reviewed",
+    "tsunami": 0,
+    "sig": 326,
+    "net": "us",
+    "code": "7000ty59",
+    "ids": ",us7000ty59,",
+    "sources": ",us,",
+    "types": ",origin,phase-data,",
+    "nst": 38,
+    "dmin": 2.202,
+    "rms": 0.73,
+    "gap": 135,
+    "magType": "mb",
+    "type": "earthquake",
+    "title": "M 4.6 - 100 km WSW of Lebu, Chile"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -74.7229,
+     -37.922,
+     10
+    ]
+   },
+   "id": "us7000ty59"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 4.5,
+    "place": "41 km SSE of Cami\u00f1a, Chile",
+    "time": 1794429904390,
+    "updated": 1794435761875,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000txni",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us7000txni&format=geojson",
+    "felt": 1,
+    "cdi": 2,
+    "mmi": null,
+    "alert": null,
+    "status": "reviewed",
+    "tsunami": 0,
+    "sig": 312,
+    "net": "us",
+    "code": "7000txni",
+    "ids": ",us7000txni,",
+    "sources": ",us,",
+    "types": ",dyfi,origin,phase-data,",
+    "nst": 36,
+    "dmin": 0.49,
+    "rms": 0.73,
+    "gap": 91,
+    "magType": "mb",
+    "type": "earthquake",
+    "title": "M 4.5 - 41 km SSE of Cami\u00f1a, Chile"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.3312,
+     -19.6783,
+     112.957
+    ]
+   },
+   "id": "us7000txni"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 4.8,
+    "place": "19 km NW of Albard\u00f3n, Argentina",
+    "time": 1794715199682,
+    "updated": 1794716218040,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tybx",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us7000tybx&format=geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": null,
+    "alert": null,
+    "status": "reviewed",
+    "tsunami": 0,
+    "sig": 354,
+    "net": "us",
+    "code": "7000tybx",
+    "ids": ",us7000tybx,",
+    "sources": ",us,",
+    "types": ",origin,phase-data,",
+    "nst": 44,
+    "dmin": 0.223,
+    "rms": 1.03,
+    "gap": 55,
+    "magType": "mb",
+    "type": "earthquake",
+    "title": "M 4.8 - 19 km NW of Albard\u00f3n, Argentina"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.6822,
+     -31.3221,
+     108.94
+    ]
+   },
+   "id": "us7000tybx"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 4.5,
+    "place": "85 km SSW of Uyuni, Bolivia",
+    "time": 1792255964892,
+    "updated": 1794435330040,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u30x",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us6000u30x&format=geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": null,
+    "alert": null,
+    "status": "reviewed",
+    "tsunami": 0,
+    "sig": 312,
+    "net": "us",
+    "code": "6000u30x",
+    "ids": ",us6000u30x,",
+    "sources": ",us,",
+    "types": ",origin,phase-data,",
+    "nst": 79,
+    "dmin": 2.017,
+    "rms": 1.13,
+    "gap": 47,
+    "magType": "mb",
+    "type": "earthquake",
+    "title": "M 4.5 - 85 km SSW of Uyuni, Bolivia"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -67.1557,
+     -21.1632,
+     182.118
+    ]
+   },
+   "id": "us6000u30x"
+  }
+ ]
+}

@@ -236,12 +236,16 @@ type chartResp struct {
 }
 
 func (p *Provider) Chart(ctx context.Context, symbol string, r market.Range) (*market.Chart, error) {
-	symbol = strings.ToUpper(strings.TrimSpace(symbol))
+	sym := strings.ToUpper(strings.TrimSpace(symbol))
 	rangeStr, interval, ok := chartParams(r)
 	if !ok {
 		return nil, market.ErrUnsupported
 	}
-	path := "/v8/finance/chart/" + url.PathEscape(symbol) + "?range=" + rangeStr + "&interval=" + interval
+	ysym := sym
+	if b, q, ok := market.ParseFXPair(sym); ok {
+		ysym = fxToYahoo(b, q)
+	}
+	path := "/v8/finance/chart/" + url.PathEscape(ysym) + "?range=" + rangeStr + "&interval=" + interval
 	var resp chartResp
 	if err := p.getJSON(ctx, path, false, &resp); err != nil {
 		return nil, err
@@ -276,7 +280,7 @@ func (p *Provider) Chart(ctx context.Context, symbol string, r market.Range) (*m
 		prevClose = res.Meta.PreviousClose
 	}
 	return &market.Chart{
-		Symbol:    symbol,
+		Symbol:    sym,
 		Range:     r,
 		Interval:  interval,
 		PrevClose: prevClose,
@@ -321,14 +325,20 @@ type quoteResp struct {
 
 func (p *Provider) Quotes(ctx context.Context, symbols []string) ([]market.Quote, error) {
 	var syms []string
+	fxBack := map[string]string{} // Yahoo FX symbol → canonical pair
 	seen := map[string]bool{}
 	for _, s := range symbols {
-		s = strings.ToUpper(strings.TrimSpace(s))
-		if s == "" || seen[s] {
+		up := strings.ToUpper(strings.TrimSpace(s))
+		if up == "" || seen[up] {
 			continue
 		}
-		seen[s] = true
-		syms = append(syms, s)
+		seen[up] = true
+		ysym := up
+		if b, q, ok := market.ParseFXPair(up); ok {
+			ysym = fxToYahoo(b, q)
+			fxBack[ysym] = up
+		}
+		syms = append(syms, ysym)
 	}
 	if len(syms) == 0 {
 		return nil, nil
@@ -343,8 +353,12 @@ func (p *Provider) Quotes(ctx context.Context, symbols []string) ([]market.Quote
 		if r.Symbol == "" || r.RegularMarketPrice == nil {
 			continue
 		}
+		sym := strings.ToUpper(r.Symbol)
+		if canon, ok := fxBack[sym]; ok {
+			sym = canon
+		}
 		q := market.Quote{
-			Symbol:   strings.ToUpper(r.Symbol),
+			Symbol:   sym,
 			Name:     r.ShortName,
 			Class:    classFromQuoteType(r.QuoteType),
 			Price:    *r.RegularMarketPrice,
@@ -401,6 +415,34 @@ func classFromQuoteType(t string) market.AssetClass {
 	}
 }
 
+// fxToYahoo maps a canonical pair to a Yahoo FX symbol: base USD → "BRL=X",
+// otherwise "EURBRL=X".
+func fxToYahoo(base, quote string) string {
+	if base == "USD" {
+		return quote + "=X"
+	}
+	return base + quote + "=X"
+}
+
+// yahooFXToCanonical maps a Yahoo FX symbol ("BRL=X", "EURBRL=X") back to the
+// canonical pair, validating both legs are fiat.
+func yahooFXToCanonical(sym string) (string, bool) {
+	up := strings.ToUpper(strings.TrimSpace(sym))
+	up = strings.TrimSuffix(up, "=X")
+	switch len(up) {
+	case 3:
+		if market.IsFiat(up) {
+			return "USD-" + up, true
+		}
+	case 6:
+		b, q := up[:3], up[3:]
+		if market.IsFiat(b) && market.IsFiat(q) && b != q {
+			return b + "-" + q, true
+		}
+	}
+	return "", false
+}
+
 func mapState(s string) string {
 	switch s {
 	case "PRE", "PREPRE":
@@ -435,6 +477,24 @@ func (p *Provider) Search(ctx context.Context, query string, limit int) ([]marke
 	}
 	out := make([]market.SearchResult, 0, len(resp.Quotes))
 	for _, q := range resp.Quotes {
+		if q.QuoteType == "CURRENCY" {
+			canon, ok := yahooFXToCanonical(q.Symbol)
+			if !ok {
+				continue
+			}
+			name := q.ShortName
+			if name == "" {
+				name = q.LongName
+			}
+			out = append(out, market.SearchResult{
+				Symbol:   canon,
+				Name:     name,
+				Class:    market.FX,
+				Exchange: q.Exchange,
+				Source:   p.Name(),
+			})
+			continue
+		}
 		if !usableSearchHit(q.Symbol, q.QuoteType) {
 			continue
 		}

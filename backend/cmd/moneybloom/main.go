@@ -20,13 +20,28 @@ import (
 	"moneybloom/internal/httpx"
 	"moneybloom/internal/market"
 	"moneybloom/internal/providers/alphavantage"
+	"moneybloom/internal/providers/bis"
 	"moneybloom/internal/providers/coingecko"
+	"moneybloom/internal/providers/currencyapi"
+	"moneybloom/internal/providers/eonet"
 	"moneybloom/internal/providers/finnhub"
 	"moneybloom/internal/providers/frankfurter"
 	"moneybloom/internal/providers/fred"
+	"moneybloom/internal/providers/gdacs"
+	"moneybloom/internal/providers/gdelt"
+	"moneybloom/internal/providers/gnews"
+	"moneybloom/internal/providers/ioda"
 	"moneybloom/internal/providers/nasdaq"
+	"moneybloom/internal/providers/ofac"
+	"moneybloom/internal/providers/opensky"
+	"moneybloom/internal/providers/owid"
 	"moneybloom/internal/providers/sec"
+	"moneybloom/internal/providers/travel"
 	"moneybloom/internal/providers/treasury"
+	"moneybloom/internal/providers/usgs"
+	"moneybloom/internal/providers/who"
+	"moneybloom/internal/providers/wikidata"
+	"moneybloom/internal/providers/worldbank"
 	"moneybloom/internal/providers/yahoo"
 	"moneybloom/internal/service"
 	"moneybloom/internal/stream"
@@ -56,7 +71,22 @@ func main() {
 		sec.New(hc, cfg.SECUserAgent),
 		fred.New(hc, cfg.FREDKey),
 		treasury.New(hc),
-		frankfurter.New(hc),
+		frankfurter.New(hc), // FX: 30 majors, daily history since 1999
+		currencyapi.New(hc), // FX: 150+ currencies, fallback for exotics
+		worldbank.New(hc),   // country economies
+		bis.New(hc),         // central-bank policy rates
+		wikidata.New(hc),    // country fact sheets
+		travel.New(hc),      // travel advisories
+		gdacs.New(hc),       // disaster alerts
+		usgs.New(hc),        // earthquakes
+		gnews.New(hc),       // country news
+		owid.New(hc),        // governance indices
+		gdelt.New(hc),       // conflict & protest signals (news-derived)
+		ioda.New(hc),        // internet outages
+		eonet.New(hc),       // natural events (storms, wildfires, volcanoes)
+		who.New(hc),         // disease outbreaks
+		ofac.New(hc),        // sanctions
+		opensky.New(hc),     // live air traffic
 	}
 	svc := service.New(cache.New(), providers...)
 
@@ -65,6 +95,7 @@ func main() {
 
 	hub := stream.New(svc, 3*time.Second)
 	go hub.Run(ctx)
+	go svc.Warm(ctx) // background: world economies + major countries
 
 	srv := &http.Server{
 		Addr:              cfg.Addr,

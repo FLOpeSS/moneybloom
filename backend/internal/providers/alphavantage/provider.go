@@ -103,6 +103,9 @@ type dailyResp struct {
 
 func (p *Provider) Chart(ctx context.Context, symbol string, r market.Range) (*market.Chart, error) {
 	symbol = strings.ToUpper(strings.TrimSpace(symbol))
+	if _, _, ok := market.ParseFXPair(symbol); ok {
+		return nil, market.ErrUnsupported
+	}
 
 	outputsize := "compact"
 	interval := "1d"
@@ -233,6 +236,9 @@ func (p *Provider) Quotes(ctx context.Context, symbols []string) ([]market.Quote
 	for _, s := range symbols {
 		s = strings.ToUpper(strings.TrimSpace(s))
 		if s == "" || strings.Contains(s, "-USD") {
+			continue
+		}
+		if _, _, ok := market.ParseFXPair(s); ok {
 			continue
 		}
 		syms = append(syms, s)

@@ -113,11 +113,14 @@ func (p *Provider) batchByClass(ctx context.Context, syms []string, class string
 }
 
 func (p *Provider) Quotes(ctx context.Context, symbols []string) ([]market.Quote, error) {
-	// Normalise and drop symbols this provider cannot serve (crypto).
+	// Normalise and drop symbols this provider cannot serve (crypto and FX).
 	want := make(map[string]string)
 	for _, s := range symbols {
 		up := strings.ToUpper(strings.TrimSpace(s))
 		if up == "" || strings.Contains(up, "-USD") {
+			continue
+		}
+		if _, _, ok := market.ParseFXPair(up); ok {
 			continue
 		}
 		if _, seen := want[up]; seen {

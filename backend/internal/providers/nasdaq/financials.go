@@ -31,6 +31,9 @@ func (p *Provider) Financials(ctx context.Context, symbol string, annual bool) (
 	if sym == "" {
 		return nil, market.ErrNotFound
 	}
+	if _, _, ok := market.ParseFXPair(sym); ok {
+		return nil, market.ErrUnsupported
+	}
 	freq := "2"
 	if annual {
 		freq = "1"

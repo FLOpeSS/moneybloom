@@ -300,7 +300,8 @@ kbd {
   .workspace { padding: var(--sp-3) var(--sp-4); }
   .topbar { grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-4); padding: 0 var(--sp-4); }
   .brand-name, .topbar-right .clock, .mkt-count, .sb-hints { display: none; }
-  .topbar-right { display: none; }
+  .topbar { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .topbar-right .clock, .topbar-right .mkt { display: none; }  /* keep the alert bell and theme toggle */
   .quote-stats { display: none; }
 }
 
@@ -311,3 +312,30 @@ kbd {
   .state-pulse, .cmd-spinner { animation: none; }
   * { transition: none !important; }
 }
+
+/* ---------- page tabs (Terminal / World map) ---------- */
+.pagetabs { display: flex; gap: var(--sp-2); margin-left: var(--sp-5); }
+.pagetab {
+  padding: 4px 10px; border-radius: var(--radius-sm); color: var(--text-2); font-size: var(--fs-sm);
+  text-decoration: none; border: 1px solid transparent;
+}
+.pagetab:hover { color: var(--text); background: var(--hover); text-decoration: none; }
+.pagetab[aria-current='page'] { color: var(--cmd); border-color: var(--rule-strong); background: var(--panel); }
+
+/* ---------- map page ---------- */
+.mappage {
+  min-height: 0; padding: var(--sp-3); display: grid; gap: var(--sp-3);
+  grid-template-columns: minmax(0, 1fr) clamp(340px, 30vw, 480px);
+}
+.mappage > .pf { min-height: 0; }
+.mappage-icon { color: var(--cmd); flex: none; }
+.mappage-open { padding: 2px 10px; font-size: var(--fs-sm); }
+@media (max-width: 900px) {
+  .mappage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(320px, 55vh) auto; overflow-y: auto; }
+  .mappage-detail { min-height: 70vh; }
+}
+@media (max-width: 760px) {
+  .pagetabs { margin-left: var(--sp-3); }
+  .pagetab { padding: 4px 6px; }
+}
+@media (max-width: 1100px) { .pagetab-wide { display: none; } }

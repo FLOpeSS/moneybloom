@@ -32,6 +32,11 @@ func (p *Provider) News(ctx context.Context, symbol string, limit int) ([]market
 	if limit <= 0 {
 		limit = 10
 	}
+	if sym != "" {
+		if _, _, ok := market.ParseFXPair(sym); ok {
+			return nil, market.ErrUnsupported
+		}
+	}
 
 	var u string
 	if sym == "" {

@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync/atomic"
 	"testing"
 
@@ -192,6 +193,108 @@ func TestSearch(t *testing.T) {
 	}
 	if got[0].Symbol != "AAPL" || got[1].Class != market.ETF {
 		t.Errorf("unexpected search results %+v", got)
+	}
+}
+
+func TestFXSymbolMapping(t *testing.T) {
+	if got := fxToYahoo("USD", "BRL"); got != "BRL=X" {
+		t.Errorf("fxToYahoo(USD,BRL) = %q, want BRL=X", got)
+	}
+	if got := fxToYahoo("EUR", "BRL"); got != "EURBRL=X" {
+		t.Errorf("fxToYahoo(EUR,BRL) = %q, want EURBRL=X", got)
+	}
+	if c, ok := yahooFXToCanonical("BRL=X"); !ok || c != "USD-BRL" {
+		t.Errorf("yahooFXToCanonical(BRL=X) = %q,%v want USD-BRL,true", c, ok)
+	}
+	if c, ok := yahooFXToCanonical("EURBRL=X"); !ok || c != "EUR-BRL" {
+		t.Errorf("yahooFXToCanonical(EURBRL=X) = %q,%v want EUR-BRL,true", c, ok)
+	}
+	if _, ok := yahooFXToCanonical("BTC-USD"); ok {
+		t.Error("BTC-USD is crypto and must not map to canonical FX")
+	}
+}
+
+func TestQuotesFX(t *testing.T) {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		http.SetCookie(w, &http.Cookie{Name: "A3", Value: "v", Path: "/"})
+	})
+	mux.HandleFunc("/v1/test/getcrumb", func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte("crumb123"))
+	})
+	mux.HandleFunc("/v7/finance/quote", func(w http.ResponseWriter, r *http.Request) {
+		if syms := r.URL.Query().Get("symbols"); syms != "BRL=X" {
+			t.Errorf("symbols = %q, want BRL=X", syms)
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"quoteResponse":{"result":[{"quoteType":"CURRENCY","currency":"BRL","symbol":"BRL=X","regularMarketPrice":5.66,"regularMarketChange":0.03,"shortName":"USD/BRL"}],"error":null}}`))
+	})
+	p := newTestProvider(t, mux)
+
+	qs, err := p.Quotes(context.Background(), []string{"USD-BRL"})
+	if err != nil {
+		t.Fatalf("Quotes: %v", err)
+	}
+	if len(qs) != 1 {
+		t.Fatalf("got %d quotes, want 1", len(qs))
+	}
+	if qs[0].Symbol != "USD-BRL" || qs[0].Class != market.FX {
+		t.Errorf("symbol/class = %s/%s, want USD-BRL/fx", qs[0].Symbol, qs[0].Class)
+	}
+}
+
+func TestChartFX(t *testing.T) {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		http.SetCookie(w, &http.Cookie{Name: "A3", Value: "v", Path: "/"})
+	})
+	mux.HandleFunc("/v1/test/getcrumb", func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte("crumb123"))
+	})
+	mux.HandleFunc("/v8/finance/chart/", func(w http.ResponseWriter, r *http.Request) {
+		if !strings.Contains(r.URL.Path, "EURBRL=X") {
+			t.Errorf("path %q should use EURBRL=X", r.URL.Path)
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write(readFixture(t, "chart.json"))
+	})
+	p := newTestProvider(t, mux)
+
+	c, err := p.Chart(context.Background(), "EUR-BRL", market.Range1M)
+	if err != nil {
+		t.Fatalf("Chart: %v", err)
+	}
+	if c.Symbol != "EUR-BRL" {
+		t.Errorf("Symbol = %q, want EUR-BRL", c.Symbol)
+	}
+}
+
+func TestSearchFX(t *testing.T) {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		http.SetCookie(w, &http.Cookie{Name: "A3", Value: "v", Path: "/"})
+	})
+	mux.HandleFunc("/v1/test/getcrumb", func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte("crumb123"))
+	})
+	mux.HandleFunc("/v1/finance/search", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"quotes":[{"exchange":"CCY","shortname":"USD/BRL","quoteType":"CURRENCY","symbol":"BRL=X"},{"exchange":"NMS","shortname":"Apple Inc.","quoteType":"EQUITY","symbol":"AAPL"}]}`))
+	})
+	p := newTestProvider(t, mux)
+
+	rs, err := p.Search(context.Background(), "brl", 10)
+	if err != nil {
+		t.Fatalf("Search: %v", err)
+	}
+	if len(rs) != 2 {
+		t.Fatalf("got %d results, want 2", len(rs))
+	}
+	if rs[0].Symbol != "USD-BRL" || rs[0].Class != market.FX {
+		t.Errorf("currency result = %+v", rs[0])
+	}
+	if rs[1].Symbol != "AAPL" || rs[1].Class != market.Stock {
+		t.Errorf("equity result = %+v", rs[1])
 	}
 }
 

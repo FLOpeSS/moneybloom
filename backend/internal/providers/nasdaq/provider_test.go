@@ -140,6 +140,37 @@ func TestQuotesSkipsCryptoAndUnknown(t *testing.T) {
 	}
 }
 
+func TestQuotesIgnoresFX(t *testing.T) {
+	var called bool
+	p := newTestProvider(t, func(w http.ResponseWriter, r *http.Request) {
+		called = true
+		serveJSON(w, loadFixture(t, "null.json"))
+	})
+
+	// "USD-BRL" does not contain "-USD" but is FX and must be dropped; the
+	// API must not be contacted.
+	qs, err := p.Quotes(context.Background(), []string{"EUR-USD", "USD-BRL"})
+	if err != nil {
+		t.Fatalf("Quotes: %v", err)
+	}
+	if len(qs) != 0 {
+		t.Fatalf("got %d quotes, want 0", len(qs))
+	}
+	if called {
+		t.Error("nasdaq must not contact the API for FX pairs")
+	}
+}
+
+func TestChartRejectsFX(t *testing.T) {
+	p := newTestProvider(t, func(w http.ResponseWriter, r *http.Request) {
+		t.Error("API must not be called for an FX pair")
+		serveJSON(w, loadFixture(t, "null.json"))
+	})
+	if _, err := p.Chart(context.Background(), "EUR-USD", market.Range1M); !errors.Is(err, market.ErrUnsupported) {
+		t.Errorf("err = %v, want ErrUnsupported", err)
+	}
+}
+
 func TestChartIntraday(t *testing.T) {
 	p := newTestProvider(t, func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Query().Get("charttype") != "rs" {

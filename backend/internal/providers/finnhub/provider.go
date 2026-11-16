@@ -88,6 +88,9 @@ func (p *Provider) Quotes(ctx context.Context, symbols []string) ([]market.Quote
 		if s == "" || strings.Contains(s, "-USD") {
 			continue
 		}
+		if _, _, ok := market.ParseFXPair(s); ok {
+			continue
+		}
 		syms = append(syms, s)
 	}
 

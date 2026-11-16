@@ -33,9 +33,9 @@ func New() *Client {
 		MaxIdleConnsPerHost:   32,
 		IdleConnTimeout:       90 * time.Second,
 		TLSHandshakeTimeout:   5 * time.Second,
-		ResponseHeaderTimeout: 12 * time.Second,
+		ResponseHeaderTimeout: 25 * time.Second, // World Bank bulk queries are slow
 	}
-	return &Client{hc: &http.Client{Transport: tr, Timeout: 20 * time.Second}}
+	return &Client{hc: &http.Client{Transport: tr, Timeout: 30 * time.Second}}
 }
 
 // Request describes one outbound call.

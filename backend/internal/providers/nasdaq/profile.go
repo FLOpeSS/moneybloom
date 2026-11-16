@@ -26,6 +26,9 @@ func (p *Provider) Profile(ctx context.Context, symbol string) (*market.Profile,
 	if sym == "" {
 		return nil, market.ErrNotFound
 	}
+	if _, _, ok := market.ParseFXPair(sym); ok {
+		return nil, market.ErrUnsupported
+	}
 	class := p.class(sym)
 
 	type profileResult struct {

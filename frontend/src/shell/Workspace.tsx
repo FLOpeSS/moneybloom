@@ -3,7 +3,7 @@ import { Component, Fragment, Suspense, useCallback, useEffect, useLayoutEffect,
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
 import { FN_BY_CODE, type PanelProps } from '../panels/registry'
 import { Loading } from '../components/States'
-import { LINK_GROUPS, useWorkspace, type FnCode, type LinkGroup } from '../state/workspace'
+import { LINK_GROUPS, useWorkspace, type FnCode, type LinkGroup, type OpenOpts } from '../state/workspace'
 
 function useNarrow(query = '(max-width: 760px)') {
   const [narrow, setNarrow] = useState(() => window.matchMedia(query).matches)
@@ -103,7 +103,7 @@ function PanelFrame({ id, index }: { id: string; index: number }) {
   const setSymbol = useCallback((sym: string) => st().setSymbol(id, sym), [id, st])
   const setParams = useCallback((p: Record<string, unknown>) => st().setParams(id, p), [id, st])
   const open = useCallback(
-    (fn: FnCode, symbol: string | null, opts?: { newPanel?: boolean }) => {
+    (fn: FnCode, symbol: string | null, opts?: OpenOpts) => {
       st().focus(id)
       st().open(fn, symbol, opts)
     },
@@ -143,6 +143,7 @@ function PanelFrame({ id, index }: { id: string; index: number }) {
         <span className="pf-code">{def.code}</span>
         <span className="pf-title">
           {def.needsSymbol && panel.symbol ? <strong>{panel.symbol}</strong> : null}
+          {panel.fn === 'CTRY' && typeof panel.params.country === 'string' ? <strong>{panel.params.country}</strong> : null}
           <span className="pf-fn">{def.title}</span>
         </span>
         <span className="pf-index" aria-hidden title={`Alt+${index + 1}`}>{index + 1}</span>

@@ -6,7 +6,9 @@ export PATH="$HOME/.local/opt/go/bin:$HOME/.local/opt/node/bin:$PATH"
 
 build() {
   (cd frontend && { [ -d node_modules ] || npm ci --silent; } && npm run build --silent)
-  rm -rf backend/internal/web/dist && cp -r frontend/dist backend/internal/web/dist
+  # Replace the embedded UI but keep the committed .gitkeep placeholder.
+  find backend/internal/web/dist -mindepth 1 ! -name .gitkeep -delete
+  cp -r frontend/dist/. backend/internal/web/dist/
   (cd backend && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o ../bin/moneybloom ./cmd/moneybloom)
   echo "built bin/moneybloom ($(du -h bin/moneybloom | cut -f1))"
 }

@@ -1,0 +1,336 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "bbox": [
+    -66.675,
+    7.108,
+    -66.675,
+    7.108
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -66.675,
+     7.108
+    ]
+   },
+   "properties": {
+    "eventtype": "DR",
+    "eventid": 1023877,
+    "episodeid": 14,
+    "eventname": "Northern South America, Panama Isthmus-2026",
+    "glide": "DR-2025-000172-SOM",
+    "name": "Drought in Aruba, , Brazil, Colombia, Costa Rica, , French Guiana, Guyana, Panama, Suriname, Venezuela",
+    "description": "Drought in Aruba, , Brazil, Colombia, Costa Rica, , French Guiana, Guyana, Panama, Suriname, Venezuela",
+    "htmldescription": "Orange Drought in Aruba, , Brazil, Colombia, Costa Rica, , French Guiana, Guyana, Panama, Suriname, Venezuela from: 21 Sep 2022  to: 14 Nov 2026 .",
+    "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Orange/DR.png",
+    "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Orange/DR.png",
+    "url": {
+     "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=DR&eventid=1023877&episodeid=14",
+     "report": "https://www.gdacs.org/report.aspx?eventid=1023877&episodeid=14&eventtype=DR",
+     "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=DR&eventid=1023877"
+    },
+    "alertlevel": "Orange",
+    "alertscore": 2,
+    "episodealertlevel": "Orange",
+    "episodealertscore": 1.25,
+    "istemporary": "false",
+    "iscurrent": "true",
+    "country": "Aruba, , Brazil, Colombia, Costa Rica, , French Guiana, Guyana, Panama, Suriname, Venezuela",
+    "fromdate": "2022-09-21T00:00:00",
+    "todate": "2026-11-14T00:00:00",
+    "datemodified": "2026-11-16T05:57:48",
+    "iso3": "ABW",
+    "source": "GDO",
+    "sourceid": "",
+    "polygonlabel": "Centroid",
+    "Class": "Point_Centroid",
+    "affectedcountries": [
+     {
+      "iso2": "AW",
+      "iso3": "ABW",
+      "countryname": "Aruba"
+     },
+     {
+      "iso2": "BR",
+      "iso3": "BRA",
+      "countryname": "Brazil"
+     },
+     {
+      "iso2": "CO",
+      "iso3": "COL",
+      "countryname": "Colombia"
+     },
+     {
+      "iso2": "CR",
+      "iso3": "CRI",
+      "countryname": "Costa Rica"
+     },
+     {
+      "iso2": "GF",
+      "iso3": "GUF",
+      "countryname": "French Guiana"
+     },
+     {
+      "iso2": "GY",
+      "iso3": "GUY",
+      "countryname": "Guyana"
+     },
+     {
+      "iso2": "PA",
+      "iso3": "PAN",
+      "countryname": "Panama"
+     },
+     {
+      "iso2": "SR",
+      "iso3": "SUR",
+      "countryname": "Suriname"
+     },
+     {
+      "iso2": "VE",
+      "iso3": "VEN",
+      "countryname": "Venezuela"
+     }
+    ],
+    "severitydata": {
+     "severity": 1735191.0,
+     "severitytext": "Medium impact for agricultural drought in 1735191 km2",
+     "severityunit": "km2"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -75.3034,
+    -12.1036,
+    -75.3034,
+    -12.1036
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -75.3034,
+     -12.1036
+    ]
+   },
+   "properties": {
+    "eventtype": "EQ",
+    "eventid": 1552752,
+    "episodeid": 1719805,
+    "eventname": "",
+    "glide": "",
+    "name": "Earthquake in Peru",
+    "description": "Earthquake in Peru",
+    "htmldescription": "Orange M 5.5 Earthquake in Peru at: 19 Jul 2026 02:24:35.",
+    "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Orange/EQ.png",
+    "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Orange/EQ.png",
+    "url": {
+     "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=EQ&eventid=1552752&episodeid=1719805",
+     "report": "https://www.gdacs.org/report.aspx?eventid=1552752&episodeid=1719805&eventtype=EQ",
+     "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=EQ&eventid=1552752"
+    },
+    "alertlevel": "Orange",
+    "alertscore": 2,
+    "episodealertlevel": "Orange",
+    "episodealertscore": 1.93224355119598,
+    "istemporary": "false",
+    "iscurrent": "false",
+    "country": "Peru",
+    "fromdate": "2026-07-19T02:24:35",
+    "todate": "2026-07-19T02:24:35",
+    "datemodified": "2026-07-22T02:06:24",
+    "iso3": "PER",
+    "source": "NEIC",
+    "sourceid": "",
+    "polygonlabel": "Centroid",
+    "Class": "Point_Centroid",
+    "affectedcountries": [
+     {
+      "iso2": "PE",
+      "iso3": "PER",
+      "countryname": "Peru"
+     }
+    ],
+    "severitydata": {
+     "severity": 5.5,
+     "severitytext": "Magnitude 5.5M, Depth:10km",
+     "severityunit": "M"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -95.396,
+    18.563,
+    -95.396,
+    18.563
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.396,
+     18.563
+    ]
+   },
+   "properties": {
+    "eventtype": "DR",
+    "eventid": 1027449,
+    "episodeid": 14,
+    "eventname": "Central America-2026",
+    "glide": "DR-2026-000153-BLZ",
+    "name": "Drought in Belize, Costa Rica, Cuba, Dominican Republic, Guatemala, Honduras, Haiti, Mexico, Nicaragua, El Salvador, United States",
+    "description": "Drought in Belize, Costa Rica, Cuba, Dominican Republic, Guatemala, Honduras, Haiti, Mexico, Nicaragua, El Salvador, United States",
+    "htmldescription": "Orange Drought in Belize, Costa Rica, Cuba, Dominican Republic, Guatemala, Honduras, Haiti, Mexico, Nicaragua, El Salvador, United States from: 21 Apr 2026  to: 14 Nov 2026 .",
+    "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Orange/DR.png",
+    "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Orange/DR.png",
+    "url": {
+     "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=DR&eventid=1027449&episodeid=14",
+     "report": "https://www.gdacs.org/report.aspx?eventid=1027449&episodeid=14&eventtype=DR",
+     "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=DR&eventid=1027449"
+    },
+    "alertlevel": "Orange",
+    "alertscore": 2,
+    "episodealertlevel": "Orange",
+    "episodealertscore": 1.25,
+    "istemporary": "false",
+    "iscurrent": "false",
+    "country": "Belize, Costa Rica, Cuba, Dominican Republic, Guatemala, Honduras, Haiti, Mexico, Nicaragua, El Salvador, United States",
+    "fromdate": "2026-04-21T00:00:00",
+    "todate": "2026-11-14T00:00:00",
+    "datemodified": "2026-11-16T05:58:40",
+    "iso3": "BLZ",
+    "source": "GDO",
+    "sourceid": "",
+    "polygonlabel": "Centroid",
+    "Class": "Point_Centroid",
+    "affectedcountries": [
+     {
+      "iso2": "BZ",
+      "iso3": "BLZ",
+      "countryname": "Belize"
+     },
+     {
+      "iso2": "CR",
+      "iso3": "CRI",
+      "countryname": "Costa Rica"
+     },
+     {
+      "iso2": "CU",
+      "iso3": "CUB",
+      "countryname": "Cuba"
+     },
+     {
+      "iso2": "DO",
+      "iso3": "DOM",
+      "countryname": "Dominican Republic"
+     },
+     {
+      "iso2": "GT",
+      "iso3": "GTM",
+      "countryname": "Guatemala"
+     },
+     {
+      "iso2": "HN",
+      "iso3": "HND",
+      "countryname": "Honduras"
+     },
+     {
+      "iso2": "HT",
+      "iso3": "HTI",
+      "countryname": "Haiti"
+     },
+     {
+      "iso2": "MX",
+      "iso3": "MEX",
+      "countryname": "Mexico"
+     },
+     {
+      "iso2": "NI",
+      "iso3": "NIC",
+      "countryname": "Nicaragua"
+     },
+     {
+      "iso2": "SV",
+      "iso3": "SLV",
+      "countryname": "El Salvador"
+     },
+     {
+      "iso2": "US",
+      "iso3": "USA",
+      "countryname": "United States"
+     }
+    ],
+    "severitydata": {
+     "severity": 977982.0,
+     "severitytext": "Medium impact for agricultural drought in 977982 km2",
+     "severityunit": "km2"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "bbox": [
+    -108.0,
+    30.5,
+    -108.0,
+    30.5
+   ],
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -108.0,
+     30.5
+    ]
+   },
+   "properties": {
+    "eventtype": "TC",
+    "eventid": 1001325,
+    "episodeid": 38,
+    "eventname": "POLO-26",
+    "glide": "TC-2026-000184-MEX",
+    "name": "Tropical Cyclone POLO-26",
+    "description": "Tropical Cyclone POLO-26",
+    "htmldescription": "Red Tropical Cyclone POLO-26 in Mexico from: 21 Sep 2026  to: 30 Sep 2026 .",
+    "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/TC.png",
+    "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Red/TC.png",
+    "url": {
+     "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=TC&eventid=1001325&episodeid=38",
+     "report": "https://www.gdacs.org/report.aspx?eventid=1001325&episodeid=38&eventtype=TC",
+     "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=TC&eventid=1001325"
+    },
+    "alertlevel": "Red",
+    "alertscore": 3,
+    "episodealertlevel": "Green",
+    "episodealertscore": 1.0,
+    "istemporary": "false",
+    "iscurrent": "false",
+    "country": "Mexico",
+    "fromdate": "2026-09-21T03:00:00",
+    "todate": "2026-09-30T03:00:00",
+    "datemodified": "2026-10-01T05:00:43",
+    "iso3": "",
+    "source": "NOAA",
+    "sourceid": "",
+    "polygonlabel": "Centroid",
+    "Class": "Point_Centroid",
+    "countryonland": "",
+    "affectedcountries": [
+     {
+      "iso2": "MX",
+      "iso3": "MEX",
+      "countryname": "Mexico"
+     }
+    ],
+    "severitydata": {
+     "severity": 287.0352,
+     "severitytext": "Tropical Depression (maximum wind speed of 287 km/h)",
+     "severityunit": "km/h"
+    }
+   }
+  }
+ ]
+}

@@ -20,7 +20,7 @@ export default function HelpPanel() {
     <div className="panel-scroll help">
       <section>
         <h3>Functions</h3>
-        <p className="muted">Type a code alone, or after a ticker: <code>MSFT FA</code>, <code>N</code>, <code>BTC-USD GP</code>.</p>
+        <p className="muted">Type a code alone, or after a ticker: <code>MSFT FA</code>, <code>N</code>, <code>BTC-USD GP</code>, <code>USD-BRL GP</code>, <code>BR CTRY</code>, just <code>brazil</code>, or <code>MAP</code> to pick a country on a world map.</p>
         <table className="dt" aria-label="Functions">
           <tbody>
             {FUNCTIONS.map((f) => (

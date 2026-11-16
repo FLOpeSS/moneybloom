@@ -1,0 +1,77 @@
+{
+  "title": "EONET Events",
+  "description": "Natural events from EONET.",
+  "link": "https://eonet.gsfc.nasa.gov/api/v3/events",
+  "events": [
+    {
+      "id": "EONET_1",
+      "title": "Tropical Cyclone Xavier",
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_1",
+      "categories": [{"id": "severeStorms", "title": "Severe Storms"}],
+      "sources": [{"id": "JTWC", "url": "https://example.com/cyclone"}],
+      "geometry": [
+        {"magnitudeValue": 70.0, "magnitudeUnit": "kts", "date": "2026-11-15T08:00:00Z", "type": "Point", "coordinates": [178.0, -17.5]}
+      ]
+    },
+    {
+      "id": "EONET_2",
+      "title": "Wildfire Range 47",
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_2",
+      "categories": [{"id": "wildfires", "title": "Wildfires"}],
+      "sources": [{"id": "IRWIN", "url": "https://example.com/wildfire"}],
+      "geometry": [
+        {"magnitudeValue": 2378.0, "magnitudeUnit": "acres", "date": "2026-11-13T15:18:00Z", "type": "Point", "coordinates": [134.0, -24.0]}
+      ]
+    },
+    {
+      "id": "EONET_3",
+      "title": "Volcano Etna",
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_3",
+      "categories": [{"id": "volcanoes", "title": "Volcanoes"}],
+      "sources": [{"id": "INGV", "url": "https://example.com/volcano"}],
+      "geometry": [
+        {"date": "2026-11-14T00:00:00Z", "type": "Polygon", "coordinates": [[[10.0, 41.0], [14.0, 41.0], [14.0, 44.0], [10.0, 44.0], [10.0, 41.0]]]}
+      ]
+    },
+    {
+      "id": "EONET_4",
+      "title": "Flood in the South Atlantic",
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_4",
+      "categories": [{"id": "floods", "title": "Floods"}],
+      "sources": [],
+      "geometry": [
+        {"date": "2026-11-12T00:00:00Z", "type": "Point", "coordinates": [-30.0, -30.0]}
+      ]
+    },
+    {
+      "id": "EONET_5",
+      "title": "Drought in India",
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_5",
+      "categories": [{"id": "drought", "title": "Drought"}],
+      "sources": [{"id": "IDMP", "url": "https://example.com/drought"}],
+      "geometry": [
+        {"date": "2026-11-11T00:00:00Z", "type": "Point", "coordinates": [79.0, 22.0]}
+      ]
+    },
+    {
+      "id": "EONET_6",
+      "title": "Earthquake in Japan",
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_6",
+      "categories": [{"id": "earthquakes", "title": "Earthquakes"}],
+      "sources": [{"id": "USGS", "url": "https://example.com/quake"}],
+      "geometry": [
+        {"magnitudeValue": 6.0, "magnitudeUnit": "magnitude", "date": "2026-11-10T00:00:00Z", "type": "Point", "coordinates": [140.0, 35.0]}
+      ]
+    },
+    {
+      "id": "EONET_7",
+      "title": "Sea ice in the Arctic",
+      "link": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_7",
+      "categories": [{"id": "seaLakeIce", "title": "Sea and Lake Ice"}],
+      "sources": [{"id": "NSIDC", "url": "https://example.com/ice"}],
+      "geometry": [
+        {"date": "2026-11-09T00:00:00Z", "type": "Point", "coordinates": [0.0, 0.0]}
+      ]
+    }
+  ]
+}

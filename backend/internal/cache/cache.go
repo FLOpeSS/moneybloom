@@ -20,7 +20,7 @@ import (
 )
 
 const (
-	fetchTimeout  = 25 * time.Second
+	fetchTimeout  = 40 * time.Second
 	negativeTTL   = 2 * time.Minute // how long ErrNotFound is remembered
 	keepOnError   = 24 * time.Hour  // serve last good value this long if upstream breaks
 	janitorPeriod = 5 * time.Minute

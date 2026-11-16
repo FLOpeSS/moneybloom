@@ -4,6 +4,7 @@ package api
 
 import (
 	"compress/gzip"
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -51,6 +52,22 @@ func Handler(svc *service.Service, hub *stream.Hub, static fs.FS, devProxy strin
 	mux.HandleFunc("GET /api/crypto", s.cryptoMarkets)
 	mux.HandleFunc("GET /api/crypto/{id}/chart", s.cryptoChart)
 	mux.HandleFunc("GET /api/earnings", s.earnings)
+	mux.HandleFunc("GET /api/fx/currencies", s.currencies)
+	mux.HandleFunc("GET /api/economy/countries", s.countries)
+	mux.HandleFunc("GET /api/economy/country/{code}", s.countryEconomy)
+	mux.HandleFunc("GET /api/economy/world", s.worldEconomies)
+	mux.HandleFunc("GET /api/intel/advisories", s.advisories)
+	mux.HandleFunc("GET /api/intel/events", s.events)
+	mux.HandleFunc("GET /api/intel/status", s.statuses)
+	mux.HandleFunc("GET /api/intel/search", s.osintSearch)
+	mux.HandleFunc("GET /api/intel/sanctions/map", s.sanctionsMap)
+	mux.HandleFunc("GET /api/intel/sanctions/search", s.sanctionsSearch)
+	mux.HandleFunc("GET /api/intel/{code}/events", s.countryEvents)
+	mux.HandleFunc("GET /api/intel/{code}/sanctions", s.countrySanctions)
+	mux.HandleFunc("GET /api/intel/{code}/air", s.airTraffic)
+	mux.HandleFunc("GET /api/intel/{code}/profile", s.countryProfile)
+	mux.HandleFunc("GET /api/intel/{code}/alerts", s.countryAlerts)
+	mux.HandleFunc("GET /api/intel/{code}/news", s.countryNews)
 	mux.HandleFunc("GET /api/stream", s.stream)
 	mux.HandleFunc("/api/", func(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, http.StatusNotFound, "unknown endpoint")
@@ -203,6 +220,130 @@ func (s *Server) earnings(w http.ResponseWriter, r *http.Request) {
 	respond(w, v, err)
 }
 
+func (s *Server) currencies(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, s.svc.Currencies())
+}
+
+func (s *Server) countries(w http.ResponseWriter, r *http.Request) {
+	v, err := s.svc.Countries(r.Context())
+	respond(w, v, err)
+}
+
+func (s *Server) countryEconomy(w http.ResponseWriter, r *http.Request) {
+	v, err := s.svc.CountryEconomy(r.Context(), r.PathValue("code"))
+	respond(w, v, err)
+}
+
+func (s *Server) worldEconomies(w http.ResponseWriter, r *http.Request) {
+	v, err := s.svc.WorldEconomies(r.Context())
+	respond(w, v, err)
+}
+
+func (s *Server) advisories(w http.ResponseWriter, r *http.Request) {
+	v, err := s.svc.Advisories(r.Context())
+	respond(w, v, err)
+}
+
+func (s *Server) countryProfile(w http.ResponseWriter, r *http.Request) {
+	v, err := s.svc.CountryProfile(r.Context(), r.PathValue("code"))
+	respond(w, v, err)
+}
+
+func (s *Server) countryAlerts(w http.ResponseWriter, r *http.Request) {
+	v, err := s.svc.CountryAlerts(r.Context(), r.PathValue("code"))
+	respond(w, v, err)
+}
+
+func (s *Server) countryNews(w http.ResponseWriter, r *http.Request) {
+	v, err := s.svc.CountryNews(r.Context(), r.PathValue("code"), intParam(r, "limit", 30, 1, 100), r.URL.Query().Get("local") == "1")
+	respond(w, v, err)
+}
+
+// since parses "24h", "7d", "30d" (default 7d, max 30d).
+func sinceParam(r *http.Request) time.Time {
+	d := 7 * 24 * time.Hour
+	switch v := r.URL.Query().Get("since"); {
+	case strings.HasSuffix(v, "h"):
+		if n, err := strconv.Atoi(strings.TrimSuffix(v, "h")); err == nil {
+			d = time.Duration(n) * time.Hour
+		}
+	case strings.HasSuffix(v, "d"):
+		if n, err := strconv.Atoi(strings.TrimSuffix(v, "d")); err == nil {
+			d = time.Duration(n) * 24 * time.Hour
+		}
+	}
+	d = min(max(d, time.Hour), 30*24*time.Hour)
+	return time.Now().Add(-d)
+}
+
+func kindsParam(r *http.Request) []string {
+	var out []string
+	for _, k := range strings.Split(r.URL.Query().Get("kinds"), ",") {
+		if k = strings.TrimSpace(strings.ToLower(k)); k != "" {
+			out = append(out, k)
+		}
+	}
+	return out
+}
+
+func (s *Server) events(w http.ResponseWriter, r *http.Request) {
+	v, err := s.svc.Events(r.Context(), sinceParam(r), kindsParam(r))
+	respond(w, v, err)
+}
+
+func (s *Server) countryEvents(w http.ResponseWriter, r *http.Request) {
+	v, err := s.svc.CountryEvents(r.Context(), r.PathValue("code"), sinceParam(r), kindsParam(r))
+	respond(w, v, err)
+}
+
+func (s *Server) statuses(w http.ResponseWriter, r *http.Request) {
+	codes := splitSymbols(r.URL.Query().Get("codes"))
+	if len(codes) == 0 {
+		writeErr(w, http.StatusBadRequest, "codes is required, e.g. ?codes=BR,UA")
+		return
+	}
+	if len(codes) > 60 {
+		codes = codes[:60]
+	}
+	v, err := s.svc.CountryStatuses(r.Context(), codes)
+	respond(w, v, err)
+}
+
+func (s *Server) osintSearch(w http.ResponseWriter, r *http.Request) {
+	q := strings.TrimSpace(r.URL.Query().Get("q"))
+	if len(q) < 2 {
+		writeErr(w, http.StatusBadRequest, "q must be at least 2 characters")
+		return
+	}
+	v, err := s.svc.IntelSearch(r.Context(), q)
+	respond(w, v, err)
+}
+
+func (s *Server) sanctionsMap(w http.ResponseWriter, r *http.Request) {
+	v, err := s.svc.SanctionsMap(r.Context())
+	respond(w, v, err)
+}
+
+func (s *Server) sanctionsSearch(w http.ResponseWriter, r *http.Request) {
+	q := strings.TrimSpace(r.URL.Query().Get("q"))
+	if len(q) < 2 {
+		writeErr(w, http.StatusBadRequest, "q must be at least 2 characters")
+		return
+	}
+	v, err := s.svc.SearchSanctions(r.Context(), q, intParam(r, "limit", 30, 1, 200))
+	respond(w, v, err)
+}
+
+func (s *Server) countrySanctions(w http.ResponseWriter, r *http.Request) {
+	v, err := s.svc.CountrySanctions(r.Context(), r.PathValue("code"))
+	respond(w, v, err)
+}
+
+func (s *Server) airTraffic(w http.ResponseWriter, r *http.Request) {
+	v, err := s.svc.AirTraffic(r.Context(), r.PathValue("code"))
+	respond(w, v, err)
+}
+
 // stream: GET /api/stream?symbols=AAPL,MSFT  → text/event-stream of
 // `event: quotes` / `data: [Quote,…]`, plus a comment heartbeat every 15s.
 func (s *Server) stream(w http.ResponseWriter, r *http.Request) {
@@ -258,6 +399,8 @@ func respond(w http.ResponseWriter, v any, err error) {
 		writeErr(w, http.StatusNotImplemented, "no configured data source can answer this")
 	case errors.Is(err, market.ErrRateLimited):
 		writeErr(w, http.StatusServiceUnavailable, "data source is rate limiting us; retrying shortly")
+	case errors.Is(err, context.Canceled):
+		// client went away; nothing to report
 	default:
 		slog.Warn("request failed", "err", err)
 		writeErr(w, http.StatusBadGateway, "upstream data source failed")

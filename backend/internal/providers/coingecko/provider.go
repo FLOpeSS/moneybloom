@@ -148,6 +148,9 @@ func (p *Provider) Quotes(ctx context.Context, symbols []string) ([]market.Quote
 	seen := map[string]bool{}
 	for _, sym := range symbols {
 		s := strings.ToUpper(strings.TrimSpace(sym))
+		if _, _, ok := market.ParseFXPair(s); ok {
+			continue // "EUR-USD" ends in "-USD" but is FX, not crypto
+		}
 		base := baseTicker(s)
 		if base == "" || seen[s] {
 			continue
@@ -218,6 +221,9 @@ func (p *Provider) quoteFrom(sym string, r coinMarket) market.Quote {
 // are unsupported.
 func (p *Provider) Chart(ctx context.Context, symbol string, r market.Range) (*market.Chart, error) {
 	sym := strings.ToUpper(strings.TrimSpace(symbol))
+	if _, _, ok := market.ParseFXPair(sym); ok {
+		return nil, market.ErrUnsupported
+	}
 	base := baseTicker(sym)
 	if base == "" {
 		return nil, market.ErrUnsupported

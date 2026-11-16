@@ -1,0 +1,150 @@
+{
+ "type": "outages.alerts",
+ "metadata": {
+  "requestTime": "2026-11-16T16:27:32+00:00",
+  "responseTime": "2026-11-16T16:27:33+00:00"
+ },
+ "requestParameters": {
+  "from": "1764000000",
+  "until": "1764600000",
+  "datasource": null,
+  "limit": 1000,
+  "page": null,
+  "relatedTo": null,
+  "entityType": "country",
+  "entityCode": null,
+  "ignoreMethods": null,
+  "extendWindow": 0
+ },
+ "error": null,
+ "perf": null,
+ "copyright": "This data is Copyright (c) 2021-2025 Georgia Tech Research Corporation. All Rights Reserved.",
+ "data": [
+  {
+   "datasource": "ping-slash24",
+   "entity": {
+    "code": "CM",
+    "name": "Cameroon",
+    "subnames": [],
+    "type": "country",
+    "attrs": {
+     "fqid": "geo.netacuity.AF.CM"
+    }
+   },
+   "time": 1764112200,
+   "level": "critical",
+   "condition": "< 0.8",
+   "value": 160,
+   "historyValue": 233,
+   "method": "median"
+  },
+  {
+   "datasource": "bgp",
+   "entity": {
+    "code": "CM",
+    "name": "Cameroon",
+    "subnames": [],
+    "type": "country",
+    "attrs": {
+     "fqid": "geo.netacuity.AF.CM"
+    }
+   },
+   "time": 1764112500,
+   "level": "critical",
+   "condition": "< 0.99",
+   "value": 2272,
+   "historyValue": 2306,
+   "method": "median"
+  },
+  {
+   "datasource": "bgp",
+   "entity": {
+    "code": "IQ",
+    "name": "Iraq",
+    "subnames": [],
+    "type": "country",
+    "attrs": {
+     "fqid": "geo.netacuity.AS.IQ"
+    }
+   },
+   "time": 1764252900,
+   "level": "critical",
+   "condition": "< 0.99",
+   "value": 3103,
+   "historyValue": 3141,
+   "method": "median"
+  },
+  {
+   "datasource": "bgp",
+   "entity": {
+    "code": "IQ",
+    "name": "Iraq",
+    "subnames": [],
+    "type": "country",
+    "attrs": {
+     "fqid": "geo.netacuity.AS.IQ"
+    }
+   },
+   "time": 1764265500,
+   "level": "critical",
+   "condition": "< 0.99",
+   "value": 3102,
+   "historyValue": 3141,
+   "method": "median"
+  },
+  {
+   "datasource": "bgp",
+   "entity": {
+    "code": "EC",
+    "name": "Ecuador",
+    "subnames": [],
+    "type": "country",
+    "attrs": {
+     "fqid": "geo.netacuity.SA.EC"
+    }
+   },
+   "time": 1764005400,
+   "level": "normal",
+   "condition": "normal",
+   "value": 9435,
+   "historyValue": 9523,
+   "method": "median"
+  },
+  {
+   "datasource": "ping-slash24",
+   "entity": {
+    "code": "GG",
+    "name": "Guernsey",
+    "subnames": [],
+    "type": "country",
+    "attrs": {
+     "fqid": "geo.netacuity.EU.GG"
+    }
+   },
+   "time": 1764421200,
+   "level": "critical",
+   "condition": "< 0.8",
+   "value": 64,
+   "historyValue": 134,
+   "method": "median"
+  },
+  {
+   "datasource": "ping-slash24",
+   "entity": {
+    "code": "GG",
+    "name": "Guernsey",
+    "subnames": [],
+    "type": "country",
+    "attrs": {
+     "fqid": "geo.netacuity.EU.GG"
+    }
+   },
+   "time": 1764423600,
+   "level": "normal",
+   "condition": "normal",
+   "value": 128,
+   "historyValue": 134,
+   "method": "median"
+  }
+ ]
+}

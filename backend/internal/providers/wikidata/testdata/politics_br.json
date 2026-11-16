@@ -1,0 +1,128 @@
+{
+ "head": {
+  "vars": [
+   "legLabel",
+   "partyLabel",
+   "electLabel",
+   "electDate",
+   "electPrec",
+   "electArticle"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "legLabel": {
+     "type": "literal",
+     "value": "National Congress of Brazil",
+     "xml:lang": "en"
+    },
+    "partyLabel": {
+     "type": "literal",
+     "value": "Workers' Party",
+     "xml:lang": "en"
+    },
+    "electLabel": {
+     "type": "literal",
+     "value": "2022 Brazilian parliamentary election",
+     "xml:lang": "en"
+    },
+    "electDate": {
+     "type": "literal",
+     "value": "2022-10-02T00:00:00Z",
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "electPrec": {
+     "type": "literal",
+     "value": "11",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+    },
+    "electArticle": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/2022_Brazilian_congressional_election"
+    }
+   },
+   {
+    "legLabel": {
+     "type": "literal",
+     "value": "National Congress of Brazil",
+     "xml:lang": "en"
+    },
+    "partyLabel": {
+     "type": "literal",
+     "value": "Workers' Party",
+     "xml:lang": "en"
+    },
+    "electLabel": {
+     "type": "literal",
+     "value": "2026 Brazilian parliamentary election",
+     "xml:lang": "en"
+    },
+    "electDate": {
+     "type": "literal",
+     "value": "2026-10-04T00:00:00Z",
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "electPrec": {
+     "type": "literal",
+     "value": "11",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+    }
+   },
+   {
+    "legLabel": {
+     "type": "literal",
+     "value": "National Congress of Brazil",
+     "xml:lang": "en"
+    },
+    "partyLabel": {
+     "type": "literal",
+     "value": "Workers' Party",
+     "xml:lang": "en"
+    },
+    "electLabel": {
+     "type": "literal",
+     "value": "Brazilian Senate election, 2018",
+     "xml:lang": "en"
+    },
+    "electDate": {
+     "type": "literal",
+     "value": "2018-10-07T00:00:00Z",
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "electPrec": {
+     "type": "literal",
+     "value": "11",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+    }
+   },
+   {
+    "legLabel": {
+     "type": "literal",
+     "value": "National Congress of Brazil",
+     "xml:lang": "en"
+    },
+    "partyLabel": {
+     "type": "literal",
+     "value": "Workers' Party",
+     "xml:lang": "en"
+    },
+    "electLabel": {
+     "type": "literal",
+     "value": "Brazilian Chamber of Deputies election, 2018",
+     "xml:lang": "en"
+    },
+    "electDate": {
+     "type": "literal",
+     "value": "2018-10-07T00:00:00Z",
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "electPrec": {
+     "type": "literal",
+     "value": "11",
+     "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+    }
+   }
+  ]
+ }
+}

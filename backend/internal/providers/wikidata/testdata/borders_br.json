@@ -1,0 +1,118 @@
+{
+  "head" : {
+    "vars" : [ "nLabel", "iso2" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "iso2" : {
+        "type" : "literal",
+        "value" : "UY"
+      },
+      "nLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Uruguay"
+      }
+    }, {
+      "iso2" : {
+        "type" : "literal",
+        "value" : "FR"
+      },
+      "nLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "France"
+      }
+    }, {
+      "iso2" : {
+        "type" : "literal",
+        "value" : "AR"
+      },
+      "nLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Argentina"
+      }
+    }, {
+      "iso2" : {
+        "type" : "literal",
+        "value" : "PE"
+      },
+      "nLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Peru"
+      }
+    }, {
+      "iso2" : {
+        "type" : "literal",
+        "value" : "VE"
+      },
+      "nLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Venezuela"
+      }
+    }, {
+      "iso2" : {
+        "type" : "literal",
+        "value" : "SR"
+      },
+      "nLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Suriname"
+      }
+    }, {
+      "iso2" : {
+        "type" : "literal",
+        "value" : "PY"
+      },
+      "nLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Paraguay"
+      }
+    }, {
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GY"
+      },
+      "nLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Guyana"
+      }
+    }, {
+      "iso2" : {
+        "type" : "literal",
+        "value" : "CO"
+      },
+      "nLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Colombia"
+      }
+    }, {
+      "iso2" : {
+        "type" : "literal",
+        "value" : "BO"
+      },
+      "nLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bolivia"
+      }
+    }, {
+      "iso2" : {
+        "type" : "literal",
+        "value" : "GF"
+      },
+      "nLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "French Guiana"
+      }
+    } ]
+  }
+}

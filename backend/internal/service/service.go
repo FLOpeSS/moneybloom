@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"maps"
 	"reflect"
 	"slices"
 	"strings"
@@ -52,6 +53,20 @@ type Service struct {
 	crypto     []market.CryptoProvider
 	calendar   []market.CalendarProvider
 	status     []market.MarketStatusProvider
+	economy    []market.EconomyProvider
+	indicators []market.IndicatorProvider
+	policy     []market.PolicyRateProvider
+
+	eventFeeds []market.EventFeedProvider
+	sanctions  []market.SanctionsProvider
+	air        []market.AirTrafficProvider
+	localNews  []market.LocalNewsProvider
+	newsSearch []market.NewsSearchProvider
+
+	ctryProfile []market.CountryProfileProvider
+	advisory    []market.AdvisoryProvider
+	hazards     []market.HazardProvider
+	ctryNews    []market.CountryNewsProvider
 
 	health *healthBook
 
@@ -65,6 +80,8 @@ type Service struct {
 var minRefresh = map[string]time.Duration{
 	"coingecko":    20 * time.Second,
 	"alphavantage": 10 * time.Minute,
+	"frankfurter":  5 * time.Minute, // daily reference rates
+	"currencyapi":  5 * time.Minute,
 }
 
 func (s *Service) fetchedAt(sym string) time.Time {
@@ -129,6 +146,42 @@ func New(c *cache.Cache, providers ...market.Named) *Service {
 		}
 		if v, ok := p.(market.MarketStatusProvider); ok {
 			s.status = append(s.status, v)
+		}
+		if v, ok := p.(market.EconomyProvider); ok {
+			s.economy = append(s.economy, v)
+		}
+		if v, ok := p.(market.IndicatorProvider); ok {
+			s.indicators = append(s.indicators, v)
+		}
+		if v, ok := p.(market.EventFeedProvider); ok {
+			s.eventFeeds = append(s.eventFeeds, v)
+		}
+		if v, ok := p.(market.SanctionsProvider); ok {
+			s.sanctions = append(s.sanctions, v)
+		}
+		if v, ok := p.(market.AirTrafficProvider); ok {
+			s.air = append(s.air, v)
+		}
+		if v, ok := p.(market.LocalNewsProvider); ok {
+			s.localNews = append(s.localNews, v)
+		}
+		if v, ok := p.(market.NewsSearchProvider); ok {
+			s.newsSearch = append(s.newsSearch, v)
+		}
+		if v, ok := p.(market.PolicyRateProvider); ok {
+			s.policy = append(s.policy, v)
+		}
+		if v, ok := p.(market.CountryProfileProvider); ok {
+			s.ctryProfile = append(s.ctryProfile, v)
+		}
+		if v, ok := p.(market.AdvisoryProvider); ok {
+			s.advisory = append(s.advisory, v)
+		}
+		if v, ok := p.(market.HazardProvider); ok {
+			s.hazards = append(s.hazards, v)
+		}
+		if v, ok := p.(market.CountryNewsProvider); ok {
+			s.ctryNews = append(s.ctryNews, v)
 		}
 	}
 	return s
@@ -376,9 +429,44 @@ func (s *Service) YieldCurve(ctx context.Context) (*market.YieldCurve, error) {
 func (s *Service) FX(ctx context.Context, base string) (*market.FXRates, error) {
 	base = norm(base)
 	return cache.Get(ctx, s.c, "fx:"+base, pFX, func(ctx context.Context) (*market.FXRates, error) {
-		return chain(ctx, s, "fx", s.fx, func(ctx context.Context, p market.FXProvider) (*market.FXRates, error) {
-			return p.Rates(ctx, base)
-		})
+		// Merge every FX source: earlier providers (ECB reference rates) win
+		// on overlap, later ones add the currencies the first lacks.
+		var merged *market.FXRates
+		var lastErr error
+		for _, p := range s.fx {
+			start := time.Now()
+			r, err := p.Rates(ctx, base)
+			s.health.record(p.Name(), time.Since(start), err)
+			if err != nil {
+				lastErr = err
+				continue
+			}
+			if merged == nil {
+				c := *r
+				c.Rates = maps.Clone(r.Rates)
+				c.Prev = maps.Clone(r.Prev)
+				if c.Prev == nil {
+					c.Prev = map[string]float64{}
+				}
+				merged = &c
+				continue
+			}
+			for k, v := range r.Rates {
+				if _, ok := merged.Rates[k]; !ok {
+					merged.Rates[k] = v
+					if pv, ok := r.Prev[k]; ok {
+						merged.Prev[k] = pv
+					}
+				}
+			}
+		}
+		if merged == nil {
+			if lastErr == nil {
+				lastErr = market.ErrUnsupported
+			}
+			return nil, lastErr
+		}
+		return merged, nil
 	})
 }
 
@@ -457,9 +545,14 @@ func orderLike(qs []market.Quote, order []string) []market.Quote {
 // (tokenised stocks, memecoins) and must not crowd out equities.
 func rankSearch(rs []market.SearchResult, q string) []market.SearchResult {
 	const maxCrypto = 3
-	uq := norm(q)
+	strip := strings.NewReplacer("-", "", "/", "", " ", "")
+	uq := strip.Replace(norm(q))
 	score := func(r market.SearchResult) int {
-		s := strings.TrimSuffix(norm(r.Symbol), "-USD")
+		s := norm(r.Symbol)
+		if r.Class == market.Crypto {
+			s = strings.TrimSuffix(s, "-USD")
+		}
+		s = strip.Replace(s)
 		tier := 3
 		switch {
 		case s == uq:

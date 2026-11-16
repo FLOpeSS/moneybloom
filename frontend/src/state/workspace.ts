@@ -4,7 +4,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
 export type FnCode =
-  | 'W' | 'GP' | 'DES' | 'N' | 'FA' | 'FIL' | 'MOV' | 'CRY' | 'FX' | 'ECO' | 'YC' | 'EVT' | 'HELP'
+  | 'W' | 'GP' | 'DES' | 'N' | 'FA' | 'FIL' | 'MOV' | 'CRY' | 'FX' | 'ECO' | 'YC' | 'EVT' | 'WE' | 'CTRY' | 'MAP' | 'HELP'
 
 /** Panels in the same link group follow each other's security. */
 export type LinkGroup = 'amber' | 'cyan' | 'violet' | 'rose'
@@ -16,6 +16,12 @@ export interface PanelState {
   symbol: string | null
   group: LinkGroup | null
   params: Record<string, unknown>
+}
+
+export interface OpenOpts {
+  newPanel?: boolean
+  /** initial panel-local params, e.g. { country: 'BR' } for CTRY */
+  params?: Record<string, unknown>
 }
 
 export interface Watchlist {
@@ -39,9 +45,11 @@ interface WorkspaceState {
   setSymbol: (id: string, symbol: string) => void
   setParams: (id: string, params: Record<string, unknown>) => void
   setGroup: (id: string, group: LinkGroup | null) => void
-  open: (fn: FnCode, symbol: string | null, opts?: { newPanel?: boolean }) => void
+  open: (fn: FnCode, symbol: string | null, opts?: OpenOpts) => void
   close: (id: string) => void
   toggleMaximize: (id?: string) => void
+  /** show a country's economy: updates an open CTRY panel, else opens one */
+  showCountry: (code: string) => void
   resetLayout: () => void
 
   addToWatchlist: (symbol: string, list?: number) => void
@@ -140,10 +148,11 @@ export const useWorkspace = create<WorkspaceState>()(
         const focused = s.focusedId ? s.panels[s.focusedId] : null
         if (focused && !opts?.newPanel) {
           get().setFn(focused.id, fn, symbol ?? (needsSymbol(fn) ? focused.symbol : null))
+          if (opts?.params) get().setParams(focused.id, opts.params)
           if (symbol && needsSymbol(fn)) get().setSymbol(focused.id, symbol)
           return
         }
-        const p: PanelState = { id: uid(), fn, symbol, group: focused?.group ?? null, params: {} }
+        const p: PanelState = { id: uid(), fn, symbol, group: focused?.group ?? null, params: opts?.params ?? {} }
         const layout = s.layout.map((c) => [...c])
         if (layout.length < 3 && layout.every((c) => c.length >= 2)) layout.push([p.id])
         else {
@@ -175,6 +184,18 @@ export const useWorkspace = create<WorkspaceState>()(
           const target = id ?? s.focusedId
           return { maximizedId: s.maximizedId ? null : target, focusedId: target }
         }),
+
+      showCountry: (code) => {
+        const s = get()
+        const existing = Object.values(s.panels).find((p) => p.fn === 'CTRY')
+        if (existing) {
+          get().setParams(existing.id, { country: code })
+          return // keep focus where the user is clicking (e.g. the map)
+        }
+        const keep = s.focusedId
+        get().open('CTRY', null, { newPanel: true, params: { country: code } })
+        if (keep) set({ focusedId: keep })
+      },
 
       resetLayout: () => set(defaultWorkspace()),
 

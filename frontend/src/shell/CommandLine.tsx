@@ -5,10 +5,11 @@
 // Shift+Enter runs in a new panel. Suggestions merge functions, live symbol
 // search and actions; ↑/↓ to pick.
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
-import { useSearch } from '../api/client'
-import type { SearchResult } from '../api/types'
+import { useCountries, useSearch } from '../api/client'
+import type { Country, SearchResult } from '../api/types'
 import { FN_BY_CODE, FUNCTIONS, type FnDef } from '../panels/registry'
 import { needsSymbol, useWorkspace, type FnCode } from '../state/workspace'
+import { compareHref, getRoute, mapHref, navigate, searchHref } from './router'
 import { toggleTheme } from './theme'
 
 interface Item {
@@ -43,10 +44,17 @@ export function CommandLine() {
   const focusedPanel = useWorkspace((s) => (s.focusedId ? s.panels[s.focusedId] : null))
   const recent = useWorkspace((s) => s.recentSymbols)
 
-  const tokens = text.trim().toUpperCase().split(/\s+/).filter(Boolean)
+  // "USD/BRL" and "USD BRL"-style pairs are written canonically as "USD-BRL".
+  const tokens = text
+    .trim()
+    .toUpperCase()
+    .replace(/^([A-Z]{3})\s*\/\s*([A-Z]{3})\b/, '$1-$2')
+    .split(/\s+/)
+    .filter(Boolean)
   const first = tokens[0] ?? ''
   const symbolQuery = tokens.length === 1 && !isCode(first) ? text.trim() : tokens.length >= 2 && !isCode(first) ? tokens[0] : ''
-  const search = useSearch(useDebounced(symbolQuery, 90))
+  const search = useSearch(useDebounced(symbolQuery.replace('/', '-'), 90))
+  const countries = useCountries()
 
   // Global shortcuts that focus the command line.
   useEffect(() => {
@@ -74,8 +82,23 @@ export function CommandLine() {
     const s = ws.getState()
     const focusSym = focusedPanel?.symbol ?? null
 
-    const runFn = (fn: FnDef, sym: string | null) => (newPanel: boolean) =>
+    const openCountry = (c: Country) => (newPanel: boolean) => {
+      const r = getRoute()
+      // On the map page a country is selected on the map; elsewhere it opens a CTRY panel.
+      if (r.page === 'map') navigate(mapHref(c.code, r.ind), { replace: true })
+      else s.open('CTRY', null, { newPanel, params: { country: c.code } })
+    }
+    const countryList = countries.data ?? []
+    const countryByCode = (code: string) => countryList.find((c) => c.code === code)
+
+    const runFn = (fn: FnDef, sym: string | null) => (newPanel: boolean) => {
+      // "BR CTRY" → country economy for Brazil
+      if (fn.code === 'CTRY' && sym) {
+        const c = countryByCode(sym)
+        if (c) return openCountry(c)(newPanel)
+      }
       s.open(fn.code, fn.needsSymbol ? (sym ?? focusSym) : (fn.code === 'N' ? sym : null), { newPanel })
+    }
 
     const loadSym = (sym: string) => (newPanel: boolean) => {
       const st = ws.getState()
@@ -111,7 +134,18 @@ export function CommandLine() {
         )
     }
 
-    // 3) symbol search results
+    // 3a) countries by name or ISO code → country economy
+    if (tokens.length === 1 && first.length >= 2 && !isCode(first)) {
+      const q = first.toLowerCase()
+      countryList
+        .filter((c) => c.code.toLowerCase() === q || (q.length >= 3 && c.name.toLowerCase().includes(q)))
+        .slice(0, 3)
+        .forEach((c) =>
+          out.push({ id: `ctry-${c.code}`, kind: 'fn', primary: `${c.code} CTRY`, secondary: `${c.name} dossier`, tag: 'Country', run: openCountry(c) }),
+        )
+    }
+
+    // 3b) symbol search results
     if (symbolQuery) {
       const results: SearchResult[] = search.data ?? []
       results.slice(0, 8).forEach((r) =>
@@ -136,14 +170,32 @@ export function CommandLine() {
       )
       out.push({ id: 'act-help', kind: 'action', primary: 'HELP', secondary: 'Commands and shortcuts', tag: 'Action', run: (np) => s.open('HELP', null, { newPanel: np || true }) })
     }
+    if (tokens.length === 1 && first.length >= 2 && ('MAP'.startsWith(first) || 'WORLD'.startsWith(first))) {
+      out.push({ id: 'act-mappage', kind: 'action', primary: 'Open the world map page', secondary: 'Full-screen map; click a country for its dossier', tag: 'Page', run: () => navigate('/map') })
+    }
+    // "compare BR AR MX" → compare page
+    if (tokens[0] === 'COMPARE' || tokens[0] === 'CMP') {
+      const codes = tokens.slice(1).filter((t) => countryByCode(t)).slice(0, 4)
+      out.unshift({ id: 'act-compare', kind: 'action', primary: codes.length ? `Compare ${codes.join(', ')}` : 'Compare countries', secondary: 'Side-by-side country comparison', tag: 'Page', run: () => navigate(compareHref(codes)) })
+    }
+    // Any free text (2+ chars) can be searched across sanctions, events, news and countries.
+    if (text.trim().length >= 2) {
+      out.push({ id: 'act-search', kind: 'action', primary: `Search everything for “${text.trim()}”`, secondary: 'Sanctions, events, news, countries', tag: 'Page', run: () => navigate(searchHref(text.trim())) })
+    }
     if (tokens.length === 1 && 'THEME'.startsWith(first) && first.length >= 2) {
       out.push({ id: 'act-theme', kind: 'action', primary: 'Toggle light / dark theme', secondary: '', tag: 'Action', run: () => toggleTheme() })
     }
     if (tokens.length === 1 && 'RESET'.startsWith(first) && first.length >= 3) {
       out.push({ id: 'act-reset', kind: 'action', primary: 'Reset layout', secondary: 'Restore the default panels', tag: 'Action', run: () => s.resetLayout() })
     }
-    return out
-  }, [text, search.data, focusedPanel, recent]) // eslint-disable-line react-hooks/exhaustive-deps
+    // Terminal commands typed on another page switch back to the terminal first.
+    const stay = new Set(['act-mappage', 'act-theme', 'act-compare', 'act-search'])
+    return out.map((it) =>
+      it.id.startsWith('ctry-') || stay.has(it.id)
+        ? it
+        : { ...it, run: (np: boolean) => { if (getRoute().page !== 'terminal') navigate('/'); it.run(np) } },
+    )
+  }, [text, search.data, focusedPanel, recent, countries.data]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => setCursor(0), [text])
 
@@ -152,6 +204,7 @@ export function CommandLine() {
     if (item) item.run(newPanel)
     else if (tokens.length) {
       // Fallback parse: [SYM] [FN]
+      if (getRoute().page !== 'terminal') navigate('/')
       const s = ws.getState()
       if (isCode(first)) s.open(first as FnCode, FN_BY_CODE[first as FnCode].needsSymbol ? (focusedPanel?.symbol ?? null) : null, { newPanel })
       else if (tokens[1] && isCode(tokens[1])) s.open(tokens[1] as FnCode, first, { newPanel })

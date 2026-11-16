@@ -93,6 +93,94 @@ type MarketStatusProvider interface {
 	MarketStatus(ctx context.Context) (*MarketStatus, error)
 }
 
+// IndicatorProvider serves annual country series for the indicator ids it
+// supports (World Bank, Our World in Data…). The service merges all of them.
+type IndicatorProvider interface {
+	Named
+	// CountryIndicators returns full history for every indicator id it
+	// supports, for one ISO2 country code. Unsupported ids are omitted.
+	CountryIndicators(ctx context.Context, code string) ([]Indicator, error)
+	// Latest returns, for one indicator id, the latest non-empty value for
+	// every country, keyed by ISO2 code. Unknown id → ErrUnsupported.
+	Latest(ctx context.Context, indicatorID string) (map[string]LatestValue, error)
+}
+
+// EconomyProvider is an IndicatorProvider that also owns the country list (World Bank).
+type EconomyProvider interface {
+	IndicatorProvider
+	// Countries lists real countries (no regional aggregates).
+	Countries(ctx context.Context) ([]Country, error)
+}
+
+// PolicyRateProvider serves central-bank policy rates (BIS).
+type PolicyRateProvider interface {
+	Named
+	// PolicyRate returns the monthly policy-rate history for an ISO2 code
+	// ("XM" = euro area). Unknown → ErrNotFound.
+	PolicyRate(ctx context.Context, code string) (*Indicator, error)
+	// PolicyRates returns the latest policy rate for every covered economy.
+	PolicyRates(ctx context.Context) (map[string]LatestValue, error)
+}
+
+// CountryProfileProvider serves a country fact sheet (Wikidata/Wikipedia).
+type CountryProfileProvider interface {
+	Named
+	CountryProfile(ctx context.Context, c Country) (*CountryProfile, error)
+}
+
+// AdvisoryProvider serves travel advisories for every country, keyed by ISO2.
+type AdvisoryProvider interface {
+	Named
+	Advisories(ctx context.Context) (map[string]TravelAdvisory, error)
+}
+
+// HazardProvider serves recent natural-hazard events for one country.
+// bbox is the country's bounding box (from CountryBBox; may be zero).
+type HazardProvider interface {
+	Named
+	Hazards(ctx context.Context, c Country, bbox BBox) ([]Hazard, error)
+}
+
+// CountryNewsProvider serves recent news about one country.
+type CountryNewsProvider interface {
+	Named
+	CountryNews(ctx context.Context, c Country, limit int) ([]NewsItem, error)
+}
+
+// EventFeedProvider serves recent located events for the whole world.
+// since bounds how far back to look; providers may return less.
+type EventFeedProvider interface {
+	Named
+	Events(ctx context.Context, since time.Time) ([]GeoEvent, error)
+}
+
+// SanctionsProvider serves the sanctions list, indexed by country.
+type SanctionsProvider interface {
+	Named
+	// SanctionsByCountry returns a summary per ISO2 country.
+	SanctionsByCountry(ctx context.Context) (map[string]*CountrySanctions, error)
+	// SearchSanctions finds designations whose name (or alias) matches q.
+	SearchSanctions(ctx context.Context, q string, limit int) ([]SanctionEntry, error)
+}
+
+// AirTrafficProvider serves live aircraft positions inside a bounding box.
+type AirTrafficProvider interface {
+	Named
+	AirTraffic(ctx context.Context, bbox BBox) (*AirTraffic, error)
+}
+
+// LocalNewsProvider serves news from the country's own-language edition.
+type LocalNewsProvider interface {
+	Named
+	CountryLocalNews(ctx context.Context, c Country, limit int) ([]NewsItem, error)
+}
+
+// NewsSearchProvider serves news for a free-text query.
+type NewsSearchProvider interface {
+	Named
+	SearchNews(ctx context.Context, q string, limit int) ([]NewsItem, error)
+}
+
 // ErrNotFound means the provider understood the request but has no data
 // for it (unknown symbol, no filings…). The service layer will try the next
 // provider in the chain and, if all say NotFound, return HTTP 404.

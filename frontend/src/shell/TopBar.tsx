@@ -2,6 +2,8 @@ import { Moon, Sun } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useMarketStatus } from '../api/client'
 import { CommandLine } from './CommandLine'
+import { linkProps, useRoute } from './router'
+import { WatchCenter } from './WatchCenter'
 import { effectiveTheme, toggleTheme } from './theme'
 
 const etFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })
@@ -27,6 +29,7 @@ export function TopBar() {
           <path d="M7 22 L13 14 L18 18 L25 9" stroke="var(--cmd-ink)" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         <span className="brand-name">MoneyBloom</span>
+        <PageTabs />
       </div>
       <CommandLine />
       <div className="topbar-right">
@@ -37,6 +40,7 @@ export function TopBar() {
             {s.countdown && <span className="muted mkt-count"> · {s.countdown.replace(/^Market /, '')}</span>}
           </span>
         )}
+        <WatchCenter />
         <Clock />
         <button
           className="icon-btn"
@@ -48,5 +52,25 @@ export function TopBar() {
         </button>
       </div>
     </header>
+  )
+}
+
+function PageTabs() {
+  const route = useRoute()
+  return (
+    <nav className="pagetabs" aria-label="Pages">
+      <a {...linkProps('/')} className="pagetab" aria-current={route.page === 'terminal' ? 'page' : undefined}>
+        Terminal
+      </a>
+      <a {...linkProps('/map')} className="pagetab" aria-current={route.page === 'map' ? 'page' : undefined}>
+        World map
+      </a>
+      <a {...linkProps('/compare')} className="pagetab pagetab-wide" aria-current={route.page === 'compare' ? 'page' : undefined}>
+        Compare
+      </a>
+      <a {...linkProps('/search')} className="pagetab pagetab-wide" aria-current={route.page === 'search' ? 'page' : undefined}>
+        Search
+      </a>
+    </nav>
   )
 }

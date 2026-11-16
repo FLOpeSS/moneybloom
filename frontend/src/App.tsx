@@ -1,13 +1,20 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
+import { Loading } from './components/States'
+import { getRoute, useRoute } from './shell/router'
 import { StatusBar } from './shell/StatusBar'
 import { TopBar } from './shell/TopBar'
 import { Workspace } from './shell/Workspace'
 import { LINK_GROUPS, useWorkspace, type LinkGroup } from './state/workspace'
 
+const MapPage = lazy(() => import('./pages/MapPage'))
+const ComparePage = lazy(() => import('./pages/ComparePage'))
+const SearchPage = lazy(() => import('./pages/SearchPage'))
+
 /** Workspace-level shortcuts (the command line owns Ctrl K and /). */
 function useShortcuts() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (getRoute().page !== 'terminal') return // panel shortcuts only apply to the workspace
       const s = useWorkspace.getState()
       const tgt = e.target as HTMLElement
       const typing = tgt.tagName === 'INPUT' || tgt.tagName === 'TEXTAREA' || tgt.isContentEditable
@@ -52,10 +59,23 @@ function useShortcuts() {
 
 export default function App() {
   useShortcuts()
+  const route = useRoute()
+  useEffect(() => {
+    const titles: Record<string, string> = { map: 'World map', compare: 'Compare countries', search: 'Search' }
+    document.title = titles[route.page] ? `${titles[route.page]} · MoneyBloom` : 'MoneyBloom'
+  }, [route.page])
   return (
     <div className="app">
       <TopBar />
-      <Workspace />
+      {route.page === 'terminal' ? (
+        <Workspace />
+      ) : (
+        <Suspense fallback={<main className="workspace"><Loading label="Loading" /></main>}>
+          {route.page === 'map' && <MapPage route={route} />}
+          {route.page === 'compare' && <ComparePage route={route} />}
+          {route.page === 'search' && <SearchPage route={route} />}
+        </Suspense>
+      )}
       <StatusBar />
     </div>
   )

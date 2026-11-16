@@ -1,6 +1,6 @@
 # MoneyBloom
 
-A fast, keyboard-first market terminal. A single Go binary serves the API, a live quote
+A fast, keyboard-first market terminal and country-intelligence (OSINT) tool. A single Go binary serves the API, a live quote
 stream and the web UI. Data comes from free sources, and every API key is optional.
 
 ```
@@ -9,6 +9,9 @@ stream and the web UI. Data comes from free sources, and every API key is option
 › NVDA DES       company profile      › YC           Treasury yield curve
 › TSLA FIL       SEC filings          › CRY / FX     crypto / currencies
 › BTC-USD GP     crypto chart         › MOV / EVT    movers / earnings calendar
+› USD-BRL GP     any currency pair    › WE           world economies table
+› brazil         country economy      › CTRY         one country: GDP, inflation, policy rate…
+›                                     › MAP          world map — click a country for its economy
 ```
 
 ## Run it
@@ -25,7 +28,8 @@ shell, `~/.bashrc` has the export.
 ### Optional keys
 
 Copy `backend/.env.example` to `backend/.env`. Without keys, the keyless sources still work:
-Nasdaq, CoinGecko, FRED CSV, US Treasury, Frankfurter/ECB and Yahoo as a fallback.
+Nasdaq, CoinGecko, FRED CSV, US Treasury, Frankfurter/ECB, currency-api (150+ currencies),
+World Bank (country economies), BIS (central-bank policy rates) and Yahoo as a fallback.
 
 | Key | Unlocks |
 |---|---|
@@ -33,6 +37,42 @@ Nasdaq, CoinGecko, FRED CSV, US Treasury, Frankfurter/ECB and Yahoo as a fallbac
 | `FINNHUB_API_KEY` | faster quotes, company news, earnings calendar |
 | `FRED_API_KEY` | FRED JSON API (the keyless CSV works too) |
 | `ALPHAVANTAGE_API_KEY` | last-resort chart/quote fallback |
+
+## World map & country dossiers
+
+Open **World map** in the top bar (or go to `/map`, or type `map`). Countries are shaded by
+travel risk (US State Dept advisory level) or by any indicator — growth, inflation, policy rate,
+life expectancy, internet use, military spending, homicide rate… Click a country to open its
+**dossier** beside the map; the URL follows (`/map/BR?ind=inflation`), so views are shareable
+and Back works.
+
+| Dossier tab | What it shows | Sources |
+|---|---|---|
+| Overview | flag, Wikipedia summary, head of state/government, government type, capital, population, area, languages, currency, calling code, internet domain, driving side, time zones, neighbours (clickable), memberships (UN, EU, NATO, G20…) | Wikidata, Wikipedia |
+| Situation | travel advisory level, active disasters (GDACS), M4.5+ earthquakes (30 days), news (7 days) | US State Dept, GDACS, USGS, Google News |
+| People | population, density, life expectancy, urbanisation, internet, electricity, inequality | World Bank |
+| Security | military spending, armed forces, homicide rate | World Bank |
+| Economy | GDP, growth, inflation, policy rate, debt, current account… plus currency and country ETF | World Bank, BIS, FX |
+
+The map also has a **live events** overlay (toggle, 24 h / 7 d / 30 d, per-kind filters): conflict &
+protest signals (GDELT, machine-coded from news — always marked *unverified*), earthquakes (USGS),
+disasters (GDACS), storms/wildfires/volcanoes (NASA EONET), internet outages (IODA) and disease
+outbreaks (WHO). Extra layers: sanctions exposure (OFAC), democracy, press freedom, corruption,
+political regime, human development.
+
+The dossier adds a **Politics** tab (legislature, ruling parties, last/next election, governance
+indices), sanctions, conflict signals, outages, outbreaks and on-demand live air traffic (OpenSky) on
+**Situation**, local-language news, **Notes** (saved in your browser), Markdown / PDF export, and a
+source + "updated N ago" line on every section.
+
+Analyst tools: **Compare** (`/compare?c=BR,AR,MX`, up to 4 countries side by side), **Search**
+(`/search?q=…` across sanctions, events, news and countries) and a **watchlist** with an alert inbox
+(top-bar bell) that flags advisory changes, severe hazards, outages, outbreaks and conflict spikes.
+
+All keyless. In the terminal, `brazil` or `BR CTRY` opens the same dossier as a panel; `compare BR AR`
+and any free text ("Search everything for …") work from the command line.
+
+Not included (need registration/keys): ACLED / UCDP verified conflict data, NASA FIRMS fire hotspots.
 
 ## Using it
 

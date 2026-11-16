@@ -59,6 +59,12 @@ const tf = new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit'
 
 export function fmtDate(iso: string | number | Date | null | undefined): string {
   if (iso == null) return '—'
+  // A bare "YYYY-MM-DD" is a calendar date, not an instant: parse it as local
+  // midnight so it never shows the day before west of UTC.
+  if (typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+    const [y, m, day] = iso.split('-').map(Number)
+    return dtf.format(new Date(y, m - 1, day))
+  }
   const d = iso instanceof Date ? iso : new Date(iso)
   return isNaN(d.getTime()) ? '—' : dtf.format(d)
 }

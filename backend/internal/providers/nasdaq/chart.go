@@ -54,6 +54,9 @@ func (p *Provider) Chart(ctx context.Context, symbol string, r market.Range) (*m
 	if sym == "" {
 		return nil, market.ErrNotFound
 	}
+	if _, _, ok := market.ParseFXPair(sym); ok {
+		return nil, market.ErrUnsupported
+	}
 	class := p.class(sym)
 
 	switch r {

@@ -156,6 +156,55 @@ func TestQuotesLazySearch(t *testing.T) {
 	}
 }
 
+func TestQuotesIgnoresFX(t *testing.T) {
+	var searchCalls int
+	mux := http.NewServeMux()
+	mux.HandleFunc("/search", func(w http.ResponseWriter, r *http.Request) {
+		searchCalls++
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"coins":[]}`))
+	})
+	mux.HandleFunc("/coins/markets", func(w http.ResponseWriter, r *http.Request) {
+		if ids := r.URL.Query().Get("ids"); ids != "bitcoin" {
+			t.Errorf("ids = %q, want bitcoin (fiat bases must not be resolved)", ids)
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write(readFixture(t, "quotes.json"))
+	})
+	p := newTestProvider(t, mux)
+
+	// "EUR-USD"/"GBP-USD" end in "-USD" but are FX, not crypto: skipped
+	// without triggering the lazy coin-id search.
+	quotes, err := p.Quotes(context.Background(), []string{"EUR-USD", "GBP-USD", "BTC-USD"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(quotes) != 1 || quotes[0].Symbol != "BTC-USD" {
+		t.Fatalf("got %d quotes, want only BTC-USD", len(quotes))
+	}
+	if searchCalls != 0 {
+		t.Errorf("lazy search called %d times for a fiat base, want 0", searchCalls)
+	}
+}
+
+func TestChartRejectsFX(t *testing.T) {
+	var searchCalls int
+	mux := http.NewServeMux()
+	mux.HandleFunc("/search", func(w http.ResponseWriter, r *http.Request) {
+		searchCalls++
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"coins":[]}`))
+	})
+	p := newTestProvider(t, mux)
+
+	if _, err := p.Chart(context.Background(), "EUR-USD", market.Range1D); !errors.Is(err, market.ErrUnsupported) {
+		t.Errorf("err = %v, want ErrUnsupported", err)
+	}
+	if searchCalls != 0 {
+		t.Errorf("resolve called %d times for a fiat base, want 0", searchCalls)
+	}
+}
+
 func TestChartProvider(t *testing.T) {
 	var gotURL string
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

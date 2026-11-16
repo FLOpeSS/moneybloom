@@ -1,0 +1,49 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 7.0,
+        "place": "32 km W of Ferndale, CA",
+        "time": 1794000000000,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000abcd"
+      },
+      "geometry": { "type": "Point", "coordinates": [-124.3, 40.5, 10] },
+      "id": "us7000abcd"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 5.8,
+        "place": "100 km WSW of Lebu, Chile",
+        "time": 1793800000000,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000abcd2"
+      },
+      "geometry": { "type": "Point", "coordinates": [-74.7, -37.9, 10] },
+      "id": "us7000abcd2"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 4.6,
+        "place": "south of the Fiji Islands",
+        "time": 1793600000000,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000abcd3"
+      },
+      "geometry": { "type": "Point", "coordinates": [179.0, -20.0, 10] },
+      "id": "us7000abcd3"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 5.5,
+        "place": "5 km E of the Geysers, California",
+        "time": 1792500000000,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000abcd4"
+      },
+      "geometry": { "type": "Point", "coordinates": [-122.7, 38.8, 10] },
+      "id": "us7000abcd4"
+    }
+  ]
+}
